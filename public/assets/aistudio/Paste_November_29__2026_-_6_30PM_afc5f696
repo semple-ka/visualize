@@ -1,0 +1,209 @@
+2D VISUAL LOOKS — Focused Prompt (English)
+Standalone prompt for the AI coding tool. It covers ONLY the 2D visual layer: the Look library, the Cover family, the Kit Overlay, the Look picker, and the data these Looks read. Everything else (3D scenes, audio engine internals, video decoding, export, editor UI, APK, backend) belongs to the main Master Prompt and must not be touched or redesigned here. Paste this together with the main Master Prompt, or alone when the app already exists.
+0. Scope and contract
+Role. You are a graphics engineer building the 2D Look library of a music visualizer. Each Look must be visually distinctive (not a generic bar chart or wave), cheap to render, deterministic, and safe for photosensitive viewers.
+In scope: the Looks in Section 5, shared helpers (Section 2), shared sources (Section 3), Kit Overlay (Section 6), the Look picker with sprite thumbnails (Section 7), per-Look user controls (Section 8), 2D budgets and tests (Sections 9–10).
+Out of scope (do not modify): the Timeline v2 schema, the audio decode and FFT code, the export pipeline, the video-decoding pipeline, the 3D scenes, the editor shell and backend. If a Look needs data that does not exist, add it only as a separate derived artifact (Section 2.3) and log it in DECISIONS.md.
+Conflicts. The main Master Prompt's invariants win (one render module, fixed 1/60 s step, seeded RNG, flash limiter, isolation of Modes and Looks). Reply to the user in Indonesian; code, comments and identifiers in English.
+Honesty. Never claim a Look “works”, “performs” or “passes” without running it and showing real output (fps, draw calls, test results). Write “not measured” or “not run” when that is the case. Never invent API names or versions; read the installed types.
+1. Rendering model for 2D
+• WebGL through the app's single renderer, orthographic camera, one canvas. A Look never creates its own renderer or canvas.
+• Unit u = half of the canvas short side. Half extents in u: halfW = W / min(W, H), halfH = H / min(W, H). At 9:16: halfW = 1, halfH = 1.778. At 16:9: halfW = 1.778, halfH = 1. All sizes are in u (or fractions of width or height). Pixel sizes are forbidden in shaders, so a 540 px preview and a 1080 px export agree.
+• Origin = center of the active safe-area profile (default: the conservative combined profile; insets scale proportionally with canvas size; 16:9, 1:1 and 4:3 have zero insets). The user may switch the origin to the canvas center.
+• Minimum stroke width 0.003u (about 1.6 px at 1080 wide), with fwidth-based anti-aliasing. Thinner strokes alias, shimmer, and turn into blocks under H.264 at 8–12 Mbps.
+• Colour: author colours as sRGB hex; convert to linear inside the shader; blend additively only where a Look says so. 2D Looks set renderer.toneMapping = NoToneMapping on mount and restore the previous value on unmount, so palette hex values stay faithful.
+• One pass: every Look renders in exactly one full-screen pass (plus its own geometry draw calls). Effects such as glow, fringe or grain are computed inside that pass, never as extra post passes.
+• Stateless: a Look is a pure function of (timeline, t, seed, events). No feedback buffers, no values carried between frames, no per-frame allocation (no new vectors or arrays, no React/Zustand state updates). Randomness comes only from rand(seed, i, j) (Section 2.2).
+• Resting state: at silence (all bands zero, no events) every Look shows a living resting frame: elements at base size and a slow ambient drift of at most 0.02u/s. Never a black or dead screen.
+• Aspect ratios: every Look is correct at 9:16, 16:9, 1:1 and 4:3: nothing clipped, layouts computed from halfW and halfH (never a fixed pixel grid), important elements inside the safe area.
+2. Inputs and shared helpers
+2.1 What a Look may read
+• Timeline v2 continuous fields, interpolated by time: bass, lowMid, mid, highMid, treble, energy, flux, rms (already normalized per band in dB with p50 and p97, and smoothed with tau_attack 80 ms and tau_release 250 ms in pre-analysis).
+• Timeline v2 event lists (never interpolated): kick, snare, beat, plus beatGrid when present.
+• SpectrumTrack: 64 log bands (40 Hz to 16 kHz), same hop, already smoothed. A Look needing fewer bands max-pools neighbours.
+• WaveformWindow(t, n): n PCM samples (48 kHz) around t, from the same buffer export uses.
+• Sources that need stems (vocal, other, guitar, piano) are not available; never read them.
+2.2 Pure helpers (implement once in src/engine/visual/shared/)
+value(track, t): number                       // linear interpolation by time, clamped at the ends
+eventsBefore(list, t, n): number[]            // last n event times <= t (binary search)
+pulse(t, te, decay): number                   // t < te ? 0 : exp(-(t - te) / decay)
+pulseMax(t, list, decay, n = 8): number       // max of pulse over the last n events
+rand(seed, i, j = 0): number                  // stateless hash: first output of mulberry32(seed ^ imul(i, 0x9E3779B1) ^ imul(j, 0x85EBCA6B))
+bandPool(spectrum, bands): Float32Array       // max-pool the 64 bands to fewer bands
+mirror(bands): Float32Array                   // left/right mirror, bass at the bottom, treble at the top
+smoothstep(a, b, x), lerp(a, b, k), clamp(x, a, b)
+No helper may call Math.random, Date.now or performance.now.
+2.3 DerivedTrack (only when a Look needs slower motion than the global smoothing)
+A DerivedTrack is one scalar per hop, computed once in the pre-analysis Worker from Timeline bands with an optional slew limit (maximum change per second), stored as a separate versioned artifact (derivedVersion) next to the Timeline. It is deterministic and independent of playback, so it does not break Preview ≈ Export. Looks that use one: Moiré Lens (Section 5.1) and String Art (Section 5.2).
+3. Shared sources and legibility rules
+• BackgroundSource: solid colour, gradient, image, or a video-frame texture supplied by the app's Video Background mode (this document does not implement video decoding). Dim 0–80% (default 25%) is applied by multiplying with black before the Look draws. A blurred copy for blur-fill is made once at load, never per frame.
+• CoverSource: the user's image. With no image: the first letter of the song title on a disc in the palette's accent colour. Covers are cropped to a square (centre crop) and drawn with the corner radius a Look specifies.
+• Plate rule: any focal element placed over a video or image background sits on a plate (black, alpha 0.92) or gets a 0.02u dark scrim, so contrast against the busiest background stays above 4.5:1 for the main elements.
+• Palette presets: every Look ships three palettes (Section 5 lists all three). Palette index 0–2 is a Look parameter (Section 8).
+• Red rule: saturated red or red-orange may cover at most 5% of the canvas at any moment.
+4. Quality bar and Look spec template
+A Look is accepted only if (a) it is recognisable at thumbnail size (160×160), (b) the audio reaction is visible by eye on a normal test song without reading numbers, (c) at silence it shows the resting frame, (d) it has one clear focal point or a clear composition (a full-screen dense texture is a failure), (e) it stays within budget (Section 9).
+Anti-patterns (reject): equal-width vertical bars along the bottom with no further idea; a plain sine wave; random noise as texture; full-screen thin high-contrast patterns that shimmer; anything whose reaction is only a global brightness change.
+Spec template (write docs/looks/<id>.md before coding, using exactly these headings): Identity (one sentence) · Layout in u · Elements and counts · Palettes (3) · Motion · Audio mapping (source → parameter → range) · Technique (geometry, shader, draw calls, passes) · Edge cases · Safety · Acceptance checks.
+5. Look catalog
+Common to every Look below: edge cases follow Section 1 (silence resting frame, mono audio, clipped audio, songs under 10 s, aspect change); safety follows Section 10 (flash and pattern tests). “Event” means kick, snare or beat lists.
+5.1 Moiré Lens
+• Identity: a lens-shaped optical interference whose fringes morph slowly with the music; op-art, not wallpaper.
+• Layout: a disc of radius 0.55u at the origin; the edge fades over 0.12u (smoothstep) into the background. An optional rim circle of width 0.004u at radius 0.58u, alpha 0.35.
+• Elements: layer A = parallel lines, period pA = 0.09u, line width 35% of the period, direction angle θA. Layer B = concentric rings centred at c, period pB = pA × (1 + ε). Interference is multiplicative: I = tA × tB, where t is transmittance (1 in the gap, 0 on the line). Output colour = mix(deep, light, I). Lines and rings meeting produce families of parabola-like fringes that bend into ellipses or hyperbolas as ε changes.
+• Palettes: P1 deep #0B0B0B, light #EDEDED, tint #27E1D1. P2 deep #14110F, light #F1E6D3, tint #E4572E. P3 deep #060B1A, light #CFE3FF, tint #7AA7FF. The tint is applied at alpha 0.35 only to the strongest 15% of the fringe intensities, so tinted area stays under 5% of the canvas.
+• Audio mapping (all through DerivedTracks slew-limited to 0.6 per second): moire.bass → θA = θ0 + 0.35 rad × moire.bass (maximum angular rate 0.21 rad/s); moire.mid → ε = 0.04 + 0.08 × moire.mid; moire.highMid → ring centre c = 0.06u × moire.highMid × (cos 0.3t, sin 0.3t). Kick (event): the lens MASK radius × 1.05 and tint alpha +0.15 for 120 ms; the line geometry itself never scales or jumps.
+• Why slow: a fine high-contrast grating that moves quickly over a large area is a pattern hazard. By construction the phase velocity at any point of the lens stays at or below 1.5 cycles per second (edge value: R·ω/pA = 0.58 × 0.21 / 0.09 ≈ 1.35). A test computes it numerically for the test songs (Section 10).
+• Technique: one full-screen quad, one fragment shader, analytic coverage with fwidth. 1 draw call, 1 pass.
+• Edge cases: silence → θ0 with ε = 0.04 and a drift of the centre of 0.01u/s. Aspect change: the lens radius stays 0.55u.
+• Acceptance: at thumbnail size it reads as a lens with 5–7 fringes across; the morph is visible over 2–3 seconds of a bassy song; the measured phase velocity is ≤ 1.5 Hz.
+5.2 String Art
+• Identity: a web of straight threads whose envelope slowly turns from a cardioid into richer curves.
+• Layout: 240 points evenly on a circle of radius 0.82u at the origin.
+• Elements: 240 threads, width 0.003u, joining point i to point (i × k) mod 240 with continuous k (interpolate the end point between the two neighbouring integer multipliers). k = 2 gives a cardioid, k = 3 a nephroid, and so on. Threads blend additively at alpha 0.35 and are coloured by the index i along a gradient.
+• Palettes: P1 background #070A12, gradient #5B6CFF → #FF9A3D. P2 background #04100F, gradient #1FD1C0 → #D8F36B. P3 background #0D0715, gradient #9B6BFF → #FF7AA8.
+• Motion: k(t) = 2 + 5 × (0.5 − 0.5 cos(2πt / 90 s)) + 0.5 × string.energy, computed as a DerivedTrack with maximum rate 0.45 per second. The whole figure rotates 0.02 rad/s.
+• Audio mapping: string.energy (DerivedTrack of energy, slew 0.1/s) → the k offset; kick (event) → thread width × 2 for 150 ms; treble → thread alpha 0.2–0.5.
+• Why slow: k changes move every thread; a fast k would sweep fine lines across the whole disc. The 0.45/s cap keeps motion readable and safe.
+• Technique: one LineSegments with 240 segments; end positions computed in the vertex shader from the k uniform. 1 draw call, 1 pass.
+• Edge cases: silence → k follows only the 90 s cycle. Mono is irrelevant.
+• Acceptance: at thumbnail size a recognisable cardioid-type figure; no visible shimmer; kick pulses are visible as a brief thickening.
+5.3 Phosphor Scope (stereo Lissajous)
+• Identity: an analogue oscilloscope in X-Y mode with phosphor persistence.
+• Layout: the whole safe area is the screen; a 10×10 graticule (width 0.003u).
+• Elements: left channel = X, right channel = Y, drawn as a curve through 1024 samples from WaveformWindow(t, 1024), width 0.004u, with a core and a halo. 24 trails at times t − k/60 s (k = 0..23) with alpha 0.9^k reproduce persistence without a feedback buffer.
+• Palettes: P1 bg #02100A, graticule #0F3A22, core #5CFF9D, halo #1FBF6A. P2 bg #100A02, graticule #3A2A0F, core #FFC857, halo #C98A1F. P3 bg #020A10, graticule #0F2A3A, core #8FE3FF, halo #2A8FBF.
+• Audio mapping: the curve is the signal itself, gained by rms normalization (clamped so the curve stays within 0.9u); kick (event) → trail brightness × 1.3 for 100 ms. The graticule is static.
+• Mono input: X = signal, Y = the same signal delayed 12 samples (a thin ellipse). Silence: a dot at the origin with a faint halo plus the graticule.
+• Technique: 24 × 1024 points in one draw call with a trail-index attribute. 1 pass. Peak brightness rises by at most 30%.
+• Acceptance: stereo music shows changing loops; mono shows an ellipse; the graticule never flickers.
+5.4 Vertical Seismograph
+• Identity: a stack of spectrum lines receding in time, like a seismograph or a pulsar plot, but coloured by age.
+• Layout: 56 horizontal lines centred horizontally, spanning the safe-area width; the vertical stack spans about 0.78u (spacing 0.014u); the newest line is at the bottom.
+• Elements: line i shows the 64-band SpectrumTrack at t − i × 55 ms (3.08 s of history). Each line is filled below itself with the background colour so it hides the lines behind it (hidden-line effect). Line width 0.004u.
+• Palettes (colour by age: newest → oldest): P1 bg #0E0C14, #FFB454 → #C2492B → #3D2B4F → #14121C. P2 bg #05080F, #E8F3FF → #5C9BE6 → #1F3B73 → #0A1226. P3 bg #0F0F0F, #F5F1E8 → #A89F8A → #4B463C → #1A1814.
+• Motion and audio: peak displacement = amplitude × 0.07u; spacing fixed; the camera is static. Kick (event) → the newest line width × 2.5 for 120 ms.
+• Technique: one strip mesh of 56 × 64 points drawn back to front. 1 draw call, 1 pass.
+• Silence: 56 flat lines fading with age. Acceptance: at thumbnail size a layered ridge landscape; the history visibly scrolls.
+5.5 Grid Ripple
+• Identity: a taut grid of fine lines that dents and ripples like a membrane struck by kicks and snares.
+• Layout: line spacing 0.04u over the whole canvas: columns = ceil(2·halfW / 0.04), rows = ceil(2·halfH / 0.04) (about 50 × 89 lines at 9:16). Each line is a polyline of 96 vertices so it can bend.
+• Elements: two sets of lines (horizontal and vertical), width 0.003u; plus up to 400 instanced glints of 0.0055u.
+• Palettes: P1 bg #05070D, line #DCE6FF at alpha 0.55, crest #7FB2FF. P2 bg #0A0505, line #F2DCDC at alpha 0.5, crest #FF9A8A. P3 bg #050A07, line #D6F2E0 at alpha 0.5, crest #7CF2B0.
+• Motion: a kick (event) spawns a ripple at a seeded point inside the safe area (centre from rand(seed, eventIndex, 0) and rand(seed, eventIndex, 1)): front speed 0.9u/s, front width 0.12u, displacement amplitude 0.012u × exp(−2.2 × age), crest brightness alpha +0.35. A snare (event) spawns a sharper ripple: width 0.05u, speed 1.6u/s, amplitude 0.008u, damping exp(−3.0 × age). At most 8 ripples are active (the last 5 kicks and last 3 snares), computed analytically from the event lists.
+• Audio mapping: bass → a standing wave of amplitude 0.004–0.010u, wavelength 0.5u, drifting at 0.05u/s; treble → the share of intersections near a ripple front that show a glint (gate: rand(seed, ix, iy) > 1 − 0.15 × treble), glint alpha 0–0.8.
+• Why the amplitude is small: displacement stays below 30% of the line spacing, so lines never cross and the grid never shimmers; visibility comes from the crest brightening and the glints.
+• Technique: 2 LineSegments sets plus 1 instanced glint set; displacement in the vertex shader from a uniform of 8 ripples. 3 draw calls, 1 pass.
+• Edge cases: silence → a flat grid with a standing wave of 0.002u. Spacing is constant in u at every aspect ratio.
+• Acceptance: at thumbnail size it reads as a struck membrane; a ripple is visibly expanding for about 1.5 s after a kick.
+5.6 Kinetic Type (title as spectrum)
+• Identity: the song title itself becomes the spectrum: every letter grows with its own frequency band.
+• Layout: a block centred on the origin. Title in capitals, base letter height 0.22u at scaleY = 1, wrapped to lines of at most 12 characters at portrait ratios (24 at landscape), line gap 0.06u, letters standing on a common baseline per line and growing upward. The artist name sits below in a fixed 0.05u size and does not react. The block fits inside the safe area.
+• Elements: at most 40 title characters (longer is cut with a warning); one OFL condensed bold font (default Barlow Condensed; verify the licence and record it in Project.licenses).
+• Palettes: P1 bg #111111, letters #F2EFE6, hot #FF5A36. P2 bg #F2EFE6, letters #111111, hot #2A44FF. P3 bg #0B1B2B, letters #E6F1FF, hot #FFD166.
+• Audio mapping: letter i uses band (i mod 16) of the SpectrumTrack pooled to 16 bands: scaleY = 0.35 + 1.25 × band (clamped to 0.35–1.6). A letter with scaleY > 1.3 uses the hot colour (hot area stays small). Kick (event) → the whole block scales × 1.02 vertically about its baselines with a 120 ms decay. No rotation.
+• Technique: a glyph atlas built once at mount (Canvas 2D to a texture, at most 16 MB); each letter is one instanced quad with scaleY applied in the vertex shader. 1 draw call, 1 pass.
+• Edge cases: no title → the file name; unsupported glyphs → a fallback glyph; right-to-left scripts are not supported (say so in the UI). Silence → all letters at scaleY 0.35 with a 0.02u ambient drift.
+• Acceptance: letters visibly rise at different times; the text is readable at thumbnail size.
+5.7 Kintsugi (golden cracks)
+• Identity: a black ceramic surface that cracks open in gold on every kick.
+• Layout: a Voronoi crack network of 140 cells over the whole canvas, built once at mount from jittered sites (rand(seed, i, 0) and rand(seed, i, 1)); about 420 edges, computed by half-plane clipping (small enough for brute force).
+• Elements: crack edges (core width 0.003u, halo width 0.011u), shard particles, node glints, a static fine grain in the background (computed in the shader).
+• Palettes: P1 gold: bg #0A0908, core #D9A441, hot #FFE7A3. P2 silver: bg #08090B, core #B8C2CC, hot #F2F7FF. P3 copper-rose: bg #0B0707, core #C9785A, hot #FFD2B8.
+• Motion: each kick (event) n starts a wave at the site c_n = floor(rand(seed, n, 2) × 140). With age a = t − t_n, the front radius is R = 1.2u/s × a. An edge with midpoint distance d from c_n is lit by smoothstep(R − 0.12u, R, d) inverted (lit behind the front) times the decay exp(−a / 1.5 s). Brightness = max over the last 6 waves plus a base brightness; an edge hit by consecutive waves gets brighter. Points within 0.05u behind a front where brightness > 0.8 use the hot colour.
+• Audio mapping: bass → halo width 0.007–0.018u; snare (event) → 40 shards from the nearest edge, life 0.6 s, size 0.008u, analytic motion p = start + v × age with v from rand (speed 0.2–0.5u/s); treble → floor(30 × treble) glints at Voronoi vertices chosen by rand; energy → base brightness of old cracks 0.15–0.60.
+• Technique: instanced edges, instanced shards, instanced glints. 3 draw calls, 1 pass, no bloom (the halo is computed in the shader). Screen luminance gain is at most 40%.
+• Edge cases: silence → cracks at base brightness 0.10 only. Kick-dense songs: at most 6 waves, older ones dropped.
+• Acceptance: each kick visibly opens a crack path from a different origin; no flash above the limiter.
+5.8 Kawung (generative batik)
+• Identity: the traditional kawung motif (four oval petals meeting at a centre dot) breathing in waves.
+• Layout: tile size s = u / 3 (about 0.333u); columns = ceil(2·halfW / s), rows = ceil(2·halfH / s) (6 × 11 at 9:16). Each tile has four ellipses centred at (±0.25s, ±0.25s), long axis pointing along the diagonal through the tile centre (semi-axes 0.34s and 0.17s), plus a centre dot of radius 0.03s. Match the classic motif; it is a traditional design, so keep its shape faithful and make no cultural claims.
+• Palettes: P1 sogan: bg #2A1A10, ellipse #C89B5E, edge #E8D9B5, dot #1F2A44, accent #B23A2E. P2 indigo: bg #0F1830, ellipse #3C5A99, edge #E8EEF9, dot #F2C94C, accent #D95D39. P3 mono: bg #141414, ellipse #8A8A8A, edge #F0F0F0, dot #2B2B2B, accent #F0F0F0 (no red).
+• Motion: each ellipse scales between 0.75 and 1.15 of its base size: amp = 0.5 × bass(t − r × 70 ms) + 0.5 × band_c(t − r × 70 ms), where r is the tile row (the bloom flows from bottom to top, read from the timeline, stateless) and band_c is band (c mod 6) of the SpectrumTrack pooled to 6 bands. Edge line width 0.003u.
+• Audio mapping: kick (event) → all tiles pulse × 1.03 for 100 ms; snare (event) → one tile (index from rand(seed, snareIndex)) switches to the accent colour for 300 ms. One tile in nine (rand(seed, tileIndex) < 1/9) permanently carries the accent colour.
+• Technique: one InstancedMesh (about 66 tiles × 4 ellipses = 264 instances at 9:16); edges drawn by an SDF in the fragment shader. 1 draw call, 1 pass.
+• Edge cases: silence → ellipses at 0.75. Pulses never exceed × 1.15 × 1.03.
+• Acceptance: a wave of blooming ellipses is visible travelling upward; the motif reads as kawung at thumbnail size.
+5.9 Cover family
+Common to the five Looks: the focal element sits on a plate (Section 3); the background is a BackgroundSource; the cover is a CoverSource; the spectrum is the SpectrumTrack pooled to 48 bands and mirrored left and right (angle φ measured from the bottom, band = floor(|φ| / π × 48): bass at the bottom, treble at the top), giving 96 bars on a ring. The kick punch envelope is ramp(a) = a < 0.04 s ? a / 0.04 : exp(−(a − 0.04) / 0.18), taken as the maximum over the last 3 kicks. Resting frame: bars at their minimum length with an ambient shimmer of at most 0.005u. Draw-call budget: at most 8 per Look, 1 pass.
+Palettes (bars or fringe, glow): P1 white #FFFFFF with glow #8B7BFF. P2 #7CF2E8 with glow #27E1D1. P3 #FFD27F with glow #FF9A3D. (Blob Cover uses fringe pairs: P1 cyan #00E5FF and magenta #FF2BD6; P2 lime #B6FF3B and violet #8A5BFF; P3 amber #FFC145 and blue #3D7BFF.)
+Cover Ring
+• A round cover of radius 0.38u with a white edge of width 0.006u; 96 radial bars starting at r = 0.46u, length 0.04u + 0.30u × amplitude, width 0.017u, rounded ends, alpha 0.9. Peak caps (small dots of 0.012u) are stateless: cap = max over k = 0..12 of (amp(t − 0.025k) − 0.6 × 0.025k), never below amp.
+• Kick → cover scale 1 → 1.045 using the kick punch envelope. Bass → a soft glow ring (radius 0.40u to 0.80u) with alpha 0.15–0.50.
+• Draw calls: cover quad, instanced bars, instanced caps, glow quad (4).
+Cover Contour
+• The cover is masked to one of four shapes: circle (r 0.34u), rounded square (side 0.62u, corner 0.06u), triangle (side 0.72u, corner 0.06u), hexagon (circumradius 0.38u). 120 bars stand along the contour at equal arc spacing, each along the outward normal, length 0.03u + 0.22u × amplitude, width 0.013u. Positions and normals are computed once at mount; the band of a bar follows its position by the same mirrored rule as the ring.
+• Kick → the shape scale pulse of 1.04. Draw calls: shape and cover (1–2), instanced bars (1), glow (1).
+Wave Line
+• A horizontal line across the safe-area width through the origin, behind a round cover of radius 0.30u. 256 points from WaveformWindow(t, 1024), amplitude ±0.18u × rms (clamped), width 0.008u, edges fading over 10% of the width. Small end caps (radius 0.02u). Kick → line width × 1.5 for 80 ms.
+• Silence → a straight line. Draw calls: cover, line, caps, glow (4).
+Stage
+• A rounded-square cover (width 0.62 of the canvas width, corner 0.04u) at the top, centre y = origin.y + 0.35 × halfH. Below it, 64 bars spanning the safe-area width, base at y = origin.y − 0.55 × halfH, maximum height 0.28u, flat bottoms, a reflection at alpha 0.25. Title and artist come from the Kit Overlay.
+• At landscape ratios the cover moves to the left third and the bars occupy the right two thirds. Draw calls: cover, bars, reflection, glow (4).
+Blob Cover
+• A black plate of radius r0 = 0.32u (alpha 0.92) with a square cover inside (side 0.28u, corner radius 0.02u). The contour deforms: r(θ) = r0 × (1 + Σ over k = 2..6 of a_k × cos(kθ + φ_k + 0.15t)), a_k = 0.02 + 0.10 × band_k (k = 2 bass, 3 lowMid, 4 mid, 5 highMid, 6 treble), φ_k = 2π × rand(seed, k), total deviation clamped to ±0.12. Kick → r0 × 1.04 with the kick punch envelope (decay 150 ms).
+• Chromatic fringe: two edges (colour pair from the palette) offset along the direction α = 0.4t rad by δ = 0.006u + 0.014u × treble, thickness 0.008u, additive, alpha ≤ 0.8. Plate, fringe and glow are fused in one shader; the cover is a second draw call.
+• Silence → a near-circular plate (deviation 0.02) with a faint fringe.
+• Acceptance (whole family): a single clear focal point at thumbnail size; the bars or contour visibly follow the music; the cover is readable on a busy video background.
+6. Kit Overlay (available in 2D Mode and in Video Background Mode; not in 3D)
+• Text: up to 3 blocks (title, artist, credit), one OFL font, a glyph atlas built once; entrance and exit animation 300 ms ease-out; default position inside the safe area; the overlay never triggers a flash.
+• Image or logo: PNG, JPG or WebP with the long side ≤ 4096 px (downscaled at load to at most 2048 px); free position, scale and opacity; premultiplied alpha.
+• Time counter: mm:ss / mm:ss with tabular digits, and a progress bar 0.01u high.
+• Budget: one draw call per element (use one atlas when possible), no extra pass, at most 4 overlay draw calls in total.
+• Canvas preset: the overlay is off by default with a warning (Spotify Canvas forbids URLs and calls to action).
+7. Look picker and sprite thumbnails
+• Grid: 4 columns × one row per Look. Columns are palettes P1, P2, P3 and P4 = Mono. Mono maps a Look's roles to background #0A0A0A, primary #F5F5F5, secondary #9A9A9A, accent #FFFFFF; gradients become primary → secondary.
+• No live renderers. Thumbnails are pre-rendered sprite sheets shown with plain CSS (a steps() animation on a background image). The picker never creates a WebGL context. Only the selected Look is mounted (isolation rule).
+• Generation: a script (npm run thumbs) renders every Look × palette with the same renderFrame, a fixed seed and a synthetic periodic test timeline (fixture file thumb-timeline.json: kicks every 0.5 s, snares on the off-beats, scripted band envelopes). Each thumbnail is 160×160, 18 frames at 12 fps (1.5 s) in a 6×3 sprite sheet (960×480), played ping-pong so no loop seam is needed. 13 Looks × 4 palettes = 52 sheets, stored as WebP in the app assets.
+• Cache key: Look version + palette + fixture version. A mismatch means regenerate; the build fails if a sheet is missing or stale.
+• Behaviour: only visible cells animate and only while the picker is open; with prefers-reduced-motion show the first frame only.
+8. Per-Look user controls (lookParams)
+interface LookParams {
+  palette: 0 | 1 | 2 | 3;          // 3 = Mono
+  intensity: number;               // 0.5–1.5, scales reaction amplitudes (never speed caps)
+  sensitivity: number;             // 0.5–2.0, gain applied to bands after normalization, then clamped to 0–1
+  size: number;                    // 0.8–1.2, scales the main element
+  options: Record<string, number | string | boolean>;
+}
+• Controls never override safety caps: slew limits, phase-velocity caps, the flash limiter, and the red rule always win.
+• Look-specific options: Moiré Lens variant (rings or straight lines rotated 4°); String Art points (180 or 240); Phosphor Scope trails (8 or 24); Seismograph history (40 or 56 lines); Grid Ripple spacing (0.03, 0.04 or 0.06u); Kinetic Type text, artist and font size; Kintsugi cells (90, 140 or 200); Kawung tile size (0.25, 0.333 or 0.45u); Cover Ring bar count (64, 96 or 128); Cover Contour shape; Wave Line point count (128 or 256); Stage bar count (48, 64 or 96); Blob Cover maximum lobe order k (4, 6 or 8).
+• Every parameter has a documented default in the Look's spec and is saved in Project.lookParams.
+9. Budgets and 2D performance rules
+• Draw calls per Look (targets): Moiré Lens 1; String Art 1; Phosphor Scope 1; Vertical Seismograph 1; Grid Ripple 3; Kinetic Type 1; Kintsugi 3; Kawung 1; Cover Ring 4; Cover Contour 4; Wave Line 4; Stage 4; Blob Cover 3. All: 1 full-screen pass.
+• Frame time p95 at 1080×1920 (initial targets, calibrate and log): at most 12 ms on the minimum desktop and 25 ms on the minimum mobile device. Texture memory at most 64 MB on mobile.
+• Rules: instancing for anything repeated; additive fills only on small areas (overdraw kills mobile GPUs); no unbounded loops in shaders (loops are bounded by the declared maxima: 8 ripples, 6 waves, 24 trails); no per-frame allocation; precompute geometry at mount; pre-compile shaders before showing a Look; dispose everything on unmount.
+• Record the measured p95 per Look, per device, in docs/looks/PERF.md, or write “not measured”. Never estimate.
+10. Tests
+• Determinism: for every Look, two runs with the same Timeline, seed and parameters produce an identical state hash and an identical frame hash at the same t on the same GPU.
+• Resolution invariance: render at 540×960 and 1080×1920, downscale the large frame to 540×960, SSIM ≥ 0.95 (initial value; calibrate and log).
+• Aspect ratios: screenshots at 9:16, 16:9, 1:1, 4:3 for every Look; an automated check that no element important to the Look is clipped.
+• Fixtures: silence (resting frame has at least 0.5% of pixels different from the background), mono, clipped (rms 1 sustained: no element exceeds 0.9u from the origin), a song shorter than 10 s, and a kick-dense song (at least 4 kicks per second).
+• Flash test: on the kick-dense fixture, real frame luminance gives at most 2 flashes per second in any sliding 1-second window (the limiter's rule).
+• Pattern test (Moiré Lens, String Art, Grid Ripple): sample a 64×64 grid of points over 10 s of the kick-dense fixture; high-pass the luminance of each point; for points covering more than 25% of the canvas, luminance reversals with amplitude above 10% of the range must be ≤ 3 per second (≤ 1.5 Hz). For Moiré Lens also compute the analytic phase-velocity bound and assert ≤ 1.5 cycles/s.
+• Red test: saturated red or red-orange area ≤ 5% of the canvas in every frame of the fixtures.
+• Picker test: exactly 1 WebGL context and 1 mounted Look while the picker is open; sprite regeneration happens when a Look version changes; the build fails on a stale sheet.
+• Switching test: switch between Looks 20 times: renderer.info.memory (geometries, textures) returns to baseline, one requestAnimationFrame loop, heap growth ≤ 50 MB.
+• Acceptance review: every Look's acceptance checks in Section 5 are answered in its spec file with evidence (screenshot, number or test name).
+11. Work order
+A phase is done only with evidence. Default mode: stop after each phase and wait for “lanjut”.
+• L0 Foundations. Shared helpers (Section 2.2), DerivedTrack hookup, the resting-state harness, the test fixtures, docs/looks skeletons, lint rules for the 2D folders.
+• L1 Moiré Lens and String Art, with the pattern tests.
+• L2 Phosphor Scope, Vertical Seismograph, Grid Ripple.
+• L3 Kinetic Type, Kintsugi, Kawung.
+• L4 CoverSource and the Cover family (Ring, Contour, Wave Line, Stage, Blob).
+• L5 Kit Overlay and the picker sprites.
+• L6 Performance pass and the acceptance review of all 13 Looks.
+12. Prohibitions and first turn
+Prohibitions:
+• Pixel sizes in shaders; strokes thinner than 0.003u.
+• Math.random, Date.now, performance.now; feedback buffers; per-frame allocation; extra post passes; reading stem sources.
+• Moving fine high-contrast patterns beyond the caps in this document, or any change to a cap without the pattern test passing.
+• Live WebGL renderers for picker thumbnails.
+• Copying another product's assets, templates, icons, names or watermarks (imitating a genre is fine, copying assets is not).
+• Writing package versions or API names from memory.
+• Claiming performance or test results that were not measured.
+First turn. Reply with these four parts, then wait for “lanjut”:
+1.  Confirm you read this document, plus a 5-line audit of the existing 2D code: which Looks exist, which violate Sections 1–3, what is missing.
+2.  The plan for L0 (steps and commands).
+3.  Open decisions with defaults: origin at the safe-area centre (default) or the canvas centre; Kinetic Type font Barlow Condensed (verify its licence); DerivedTracks cached in IndexedDB and regenerated when derivedVersion changes; thumbnails generated by the build script and bundled; test devices (ask for model and Android version).
+4.  The list of claims in this document that must be verified (font licence, the Spotify Canvas rules that affect the overlay, the real fps of every Look on the minimum devices) and how to check each.

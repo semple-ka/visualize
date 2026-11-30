@@ -1,0 +1,395 @@
+<resources>
+    <string name="app_name">SonicForge 3D</string>
+
+    <!-- Onboarding & Auth -->
+    <string name="badge_free_beta">Beta Gratis</string>
+    <string name="badge_coming_soon">Segera</string>
+    <string name="auth_headline">Ubah lagu menjadi video visualizer 3D siap rilis</string>
+    <string name="auth_subhead">Pre-analisis FFT offline, 8 scene 3D OpenGL ES, preset Spotify Canvas 1080×1920, dan pembatas kilatan foto-sensitif bawaan.</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="auth_signing_in">Sedang masuk…</string>
+    <string name="auth_cancelled">Masuk dibatalkan. Ketuk untuk mencoba lagi.</string>
+    <string name="auth_dob_label">Tanggal Lahir (TTTT-BB-HH)</string>
+    <string name="auth_dob_hint">1998-05-15</string>
+    <string name="auth_dob_invalid">Masukkan tanggal lahir yang valid (TTTT-BB-HH).</string>
+    <string name="auth_terms_checkbox">Saya menyetujui Ketentuan Penggunaan dan Pemberitahuan Privasi</string>
+    <string name="auth_under18_title">Persetujuan Orang Tua / Wali Diperlukan (&lt; 18 Tahun)</string>
+    <string name="auth_under18_body">Pengguna di bawah 18 tahun memerlukan persetujuan orang tua/wali sebelum mengunggah atau menyinkronkan audio. (Kerangka pra-launch — BLOCKER)</string>
+    <string name="auth_continue">Masuk ke Studio</string>
+
+    <!-- First-time 3-step guide -->
+    <string name="guide_skip">Lewati</string>
+    <string name="guide_next">Lanjut</string>
+    <string name="guide_done">Mulai Sekarang</string>
+    <string name="guide_step1_title">1. Audio adalah Sumber Kebenaran</string>
+    <string name="guide_step1_desc">Lagu di-decode ke PCM stereo 48 kHz dan dianalisis offline memakai FFT window Hann agar preview dan export setara.</string>
+    <string name="guide_step2_title">2. 8 Scene 3D Reaktif &amp; Canvas</string>
+    <string name="guide_step2_desc">Pilih scene, hubungkan Bass, Kick, Snare, Beat, Energi, atau Treble, lalu export Spotify Canvas 1080×1920 tanpa watermark.</string>
+    <string name="guide_step3_title">3. Keselamatan Foto-Sensitif</string>
+    <string name="guide_step3_desc">Flash Limiter aktif secara default untuk membatasi maksimal 2 kedipan dalam jendela geser 1 detik mana pun.</string>
+
+    <!-- Navigation -->
+    <string name="nav_projects">Proyek</string>
+    <string name="nav_import">Lagu Baru</string>
+    <string name="nav_account">Akun</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Proyek Anda</string>
+    <string name="dashboard_new_project">Proyek Baru</string>
+    <string name="dashboard_empty_title">Belum ada proyek visualizer</string>
+    <string name="dashboard_empty_body">Unggah berkas MP3, WAV, atau FLAC untuk membuat video 3D atau Spotify Canvas pertama Anda.</string>
+    <string name="quota_projects">Proyek: %1$d / %2$d</string>
+    <string name="quota_exports">Export bulan ini: %1$d / %2$d</string>
+    <string name="quota_canvas">Canvas Gratis: %1$d / %2$d</string>
+    <string name="quota_storage">Penyimpanan: %1$s / %2$s</string>
+    <string name="sync_synced">Tersinkron</string>
+    <string name="sync_saving">Menyimpan…</string>
+    <string name="sync_offline">Menunggu Koneksi</string>
+    <string name="sync_conflict">Konflik Sinkron</string>
+    <string name="conflict_dialog_title">Konflik Sinkronisasi Cloud</string>
+    <string name="conflict_dialog_body">Versi lebih baru dari \"%1$s\" ada di cloud. Pilih tindakan:</string>
+    <string name="conflict_keep_mine">Simpan Versi Saya</string>
+    <string name="conflict_use_cloud">Pakai Versi Server</string>
+    <string name="conflict_save_copy">Simpan sebagai Salinan</string>
+    <string name="action_open">Buka</string>
+    <string name="action_rename">Ganti Nama</string>
+    <string name="action_duplicate">Duplikat</string>
+    <string name="action_delete">Hapus</string>
+    <string name="delete_project_confirm_title">Hapus Proyek?</string>
+    <string name="delete_project_confirm_body">Hapus \"%1$s\" secara permanen dari perangkat ini?</string>
+    <string name="cancel">Batal</string>
+    <string name="save">Simpan</string>
+
+    <!-- Audio Import & Analysis -->
+    <string name="import_title">Unggah &amp; Analisis Audio</string>
+    <string name="import_pick_audio">Pilih Audio atau Video (MP3, WAV, FLAC, MP4)</string>
+    <string name="import_limits_note">Audio maupun trek audio dari video di-decode offline ke PCM stereo 48 kHz tanpa batas jumlah lagu, durasi, atau kuota bulanan — hanya mengikuti kapasitas perangkat Anda.</string>
+    <string name="import_rights_checkbox">Saya menyatakan memiliki hak atau lisensi atas lagu ini.</string>
+    <string name="import_project_title_label">Judul Proyek</string>
+    <string name="import_preview_title">Pratinjau Audio</string>
+    <string name="import_preview_play">Putar pratinjau audio</string>
+    <string name="import_preview_pause">Jeda pratinjau audio</string>
+    <string name="import_preview_loading">Menyiapkan pratinjau audio…</string>
+    <string name="import_preview_error">Pratinjau tidak tersedia untuk sumber media ini.</string>
+    <string name="import_preview_seek">Geser posisi pratinjau audio</string>
+    <string name="import_video_backdrop_title">Jadikan video sebagai latar pratinjau</string>
+    <string name="import_video_backdrop_desc">Secara default latar pratinjau mengikuti video yang dikirim. Anda dapat mematikannya secara manual kapan saja untuk kembali ke latar bawaan.</string>
+    <string name="error_video_no_audio">Video yang dipilih tidak memiliki trek audio. Pilih video beraudio atau berkas audio.</string>
+    <string name="import_stage_reading">Membaca berkas media…</string>
+    <string name="import_stage_decoding">Decode PCM stereo 48 kHz…</string>
+    <string name="import_stage_analyzing">Analisis FFT &amp; deteksi onset…</string>
+    <string name="import_stage_saving">Menyimpan Feature Timeline v2…</string>
+    <string name="import_clipping_warning">Peringatan clipping: file menyentuh 0 dBFS pada %1$d titik. Visual tetap dapat dibuat.</string>
+    <string name="import_bpm_estimate">Estimasi %1$d BPM</string>
+    <string name="error_audio_too_long">Lagu ini (%1$s) tidak dapat diproses dalam kapasitas memori perangkat yang tersedia.</string>
+    <string name="error_audio_too_large">Ukuran berkas melebihi kapasitas penyimpanan atau memori perangkat yang tersedia. Kosongkan ruang lalu coba lagi.</string>
+    <string name="error_audio_decode_failed">Berkas ini tidak bisa dibaca. Pilih berkas audio lain atau video yang memiliki trek audio.</string>
+
+    <!-- Studio Editor -->
+    <string name="editor_tab_scenes">Scene</string>
+    <string name="editor_tab_mapping">Mapping</string>
+    <string name="editor_tab_timeline">Timeline</string>
+    <string name="editor_tab_settings">Keamanan</string>
+    <string name="editor_export_cta">Export</string>
+    <string name="editor_undo">Urungkan</string>
+    <string name="editor_redo">Ulangi</string>
+    <string name="editor_play">Putar</string>
+    <string name="editor_pause">Jeda</string>
+    <string name="editor_seek_back">Mundur 1 detik</string>
+    <string name="editor_seek_forward">Maju 1 detik</string>
+    <string name="editor_seek_start">Ke awal</string>
+    <string name="editor_seek_end">Ke akhir</string>
+    <string name="editor_preview_cd">Pratinjau visualizer musik 3D</string>
+    <string name="editor_fps_badge">%1$d FPS</string>
+    <string name="editor_adaptive_quality_notice">Kualitas adaptif menurunkan kepadatan partikel agar preview tetap lancar.</string>
+
+    <!-- 8 Scenes -->
+    <string name="scene_neon_tunnel">Terowongan Neon</string>
+    <string name="scene_geometric_core">Inti Geometris</string>
+    <string name="scene_orbital_nebula">Nebula Orbital</string>
+    <string name="scene_terrain_grid">Medan Audio</string>
+    <string name="scene_cyber_prism">Prisma Siber</string>
+    <string name="scene_harmonic_sphere">Wave Sphere</string>
+    <string name="scene_starfield_warp">Warp Bintang</string>
+    <string name="scene_ambient_horizon">Horizon Ambient (Non-reaktif)</string>
+    <string name="scene_gunungan_horizon">Gunungan Horizon</string>
+    <string name="scene_neon_stage">Neon Stage</string>
+
+    <!-- Mapping Editor -->
+    <string name="mapping_add">Tambah Mapping</string>
+    <string name="mapping_no_tau_note">Smoothing (attack 80 ms / release 250 ms) sudah dihitung di Timeline v2.</string>
+    <string name="mapping_stem_disabled">Memerlukan pemisahan stem (V1 pasca-launch)</string>
+    <string name="mapping_source">Sumber</string>
+    <string name="mapping_target">Target</string>
+    <string name="mapping_curve">Kurva</string>
+    <string name="mapping_min">Min</string>
+    <string name="mapping_max">Maks</string>
+    <string name="mapping_threshold">Ambang</string>
+
+    <!-- Timeline & Canvas -->
+    <string name="timeline_trim_range">Potong: %1$s – %2$s</string>
+    <string name="timeline_add_keyframe">Tambah Keyframe di Playhead</string>
+    <string name="timeline_keyframe_invalid">Waktu keyframe harus berada di dalam durasi lagu.</string>
+    <string name="timeline_keyframe_scene">Scene</string>
+    <string name="timeline_keyframe_intensity">Intensitas: %1$.2fx</string>
+    <string name="canvas_section_title">Segmen Spotify Canvas (1080×1920)</string>
+    <string name="canvas_start_sec">Mulai: %1$s</string>
+    <string name="canvas_duration_sec">Durasi Loop: %1$d dtk (3–8 dtk)</string>
+    <string name="canvas_loop_continuous">Continuous Loop (crossfade 200 ms)</string>
+    <string name="canvas_loop_hard_cut">Hard Cut</string>
+    <string name="canvas_loop_rebound">Rebound (Loop bolak-balik)</string>
+    <string name="canvas_rebound_disabled">Rebound dinonaktifkan untuk scene reaktif audio agar beat tetap sinkron.</string>
+    <string name="canvas_include_audio">Sertakan audio (default mati untuk uji unggah Canvas)</string>
+
+    <!-- Safety & Settings -->
+    <string name="safety_flash_limiter">Pembatas Kilatan / Kurangi Flash (≤ 2/dtk)</string>
+    <string name="safety_flash_limiter_desc">Menjadwalkan dan menahan kilatan di jendela geser 1 detik mana pun.</string>
+    <string name="safety_reduced_motion_active">Reduced Motion sistem aktif — Kurangi Flash aktif otomatis (ketuk sakelar untuk mengubah).</string>
+    <string name="safety_disable_warning_title">Matikan Pembatas Kilatan?</string>
+    <string name="safety_disable_warning_body">Mematikan pembatas kilatan dapat menghasilkan kilatan lebih dari 2 kali/detik dan berisiko foto-sensitif. Penonaktifan ini dicatat.</string>
+    <string name="safety_disable_confirm">Tetap Matikan</string>
+    <string name="safety_latency_offset">Kompensasi Latensi Audio Bluetooth: %1$d ms</string>
+    <string name="safety_safe_area_toggle">Tampilkan Overlay Safe Area Platform</string>
+    <string name="safety_safe_area_note">Batas aman (atas 250, bawah 484, kanan 150, kiri 60 pada 1080×1920) adalah perkiraan, bukan spek resmi.</string>
+
+    <!-- Export -->
+    <string name="export_title">Export MP4 Deterministik</string>
+    <string name="export_preset_label">Preset Format Output</string>
+    <string name="export_1080p_locked">1080p standar memerlukan Producer (Segera). Beta Gratis export 720p + watermark, kecuali Spotify Canvas (1080×1920, tanpa watermark).</string>
+    <string name="export_summary_res">Resolusi: %1$d×%2$d • %3$d FPS • BT.709 H.264</string>
+    <string name="export_summary_size">Perkiraan ukuran: ~%1$s • Durasi: %2$s</string>
+    <string name="export_start">Mulai Export MP4</string>
+    <string name="export_resume">Lanjutkan dari Checkpoint (%1$d%%)</string>
+    <string name="export_cancel">Batalkan Export</string>
+    <string name="export_progress_frame">Merender frame %1$d dari %2$d (%3$d%%)</string>
+    <string name="export_stage_warmup">Menjalankan warm-up simulasi deterministik dari t=0…</string>
+    <string name="export_stage_encoding">Merender &amp; muxing MP4 (moov faststart)…</string>
+    <string name="export_success_title">Export Selesai</string>
+    <string name="export_save_gallery">Simpan ke Movies Perangkat</string>
+    <string name="export_share">Bagikan MP4</string>
+    <string name="export_saved_toast">Tersimpan di Movies/SonicForge3D</string>
+    <string name="error_quota_export">Jatah export bulan ini habis (%1$d dari %2$d).</string>
+    <string name="error_quota_canvas">Beta Gratis hanya mengizinkan 1 export Canvas tanpa watermark per bulan (%1$d dari %2$d terpakai).</string>
+    <string name="error_export_interrupted">Export terhenti di %1$d%%. Lanjutkan dari checkpoint 60-frame terakhir atau mulai ulang.</string>
+
+    <!-- Account -->
+    <string name="account_title">Akun &amp; Preferensi</string>
+    <string name="account_plan_active">Paket Aktif: Beta Gratis</string>
+    <string name="account_tier_producer">Producer — Proyek tanpa batas wajar, 1080p, tanpa watermark, 5 GB</string>
+    <string name="account_tier_studio">Studio — Prioritas antrean, stem 6 &amp; alpha export (V1)</string>
+    <string name="account_theme_label">Tema</string>
+    <string name="theme_dark">Studio Gelap</string>
+    <string name="theme_light">Studio Terang</string>
+    <string name="theme_system">Ikuti Sistem</string>
+    <string name="account_language_label">Bahasa</string>
+    <string name="lang_system">Default Sistem</string>
+    <string name="lang_english">English</string>
+    <string name="lang_indonesian">Bahasa Indonesia</string>
+    <string name="account_sign_out">Keluar</string>
+    <string name="account_delete">Hapus Akun &amp; Semua Data</string>
+    <string name="account_delete_confirm_title">Hapus Akun Secara Permanen?</string>
+    <string name="account_delete_confirm_body">Seluruh profil cloud, proyek, dan catatan keamanan akan dihapus dan penyimpanan lokal dibersihkan.</string>
+    <string name="export_flashes_badge">Kilatan maksimum terukur/dtk: %1$d (batas 2)</string>
+    <string name="export_error_storage">Ruang penyimpanan perangkat tidak mencukupi untuk menyelesaikan export. Kosongkan ruang lalu coba lagi.</string>
+    <string name="export_error_generic">Export gagal. Periksa ruang penyimpanan perangkat lalu coba lagi.</string>
+    <string name="back">Kembali</string>
+    <string name="mapping_enabled">Aktif</string>
+
+    <!-- Other Email & OTP Auth -->
+    <string name="auth_or_divider">Atau</string>
+    <string name="auth_other_email_label">Masukkan Email Lainnya</string>
+    <string name="auth_other_email_hint">artis@studio.com</string>
+    <string name="auth_email_continue">Continue</string>
+    <string name="auth_email_invalid">Masukkan alamat email yang valid.</string>
+    <string name="otp_screen_title">Layar Input OTP</string>
+    <string name="otp_screen_subtitle">Masukkan kode OTP 6 digit untuk %1$s</string>
+    <string name="otp_beta_preview_title">Pratinjau OTP Uji Beta (Kedaluwarsa 5 menit)</string>
+    <string name="otp_beta_preview_code">Kode Uji: %1$s</string>
+    <string name="otp_console_guide_body">Pengiriman email OTP produksi memerlukan pengaktifan Email Link / Custom Auth di Firebase Console dengan server pengirim email. Di pratinjau Beta, verifikasi kode 6 digit di bawah lalu hubungkan sesi Google Sign-In Firebase Auth untuk menyimpan catatan OTP terverifikasi ke Firestore.</string>
+    <string name="otp_expires_in">Kedaluwarsa dalam %1$s</string>
+    <string name="otp_expired_badge">Kode Kedaluwarsa</string>
+    <string name="otp_input_label">Kode OTP 6 Digit</string>
+    <string name="otp_verify_button">Verifikasi &amp; Masuk</string>
+    <string name="otp_resend_button">Kirim Ulang Kode 6 Digit</string>
+    <string name="otp_error_invalid">Kode OTP salah. Sisa %1$d percobaan.</string>
+    <string name="otp_error_expired">Kode OTP telah kedaluwarsa (batas 5 menit). Ketuk Kirim Ulang.</string>
+    <string name="otp_error_too_many_attempts">Terlalu banyak percobaan gagal. Minta kode OTP baru.</string>
+    <string name="otp_verified_prompt">OTP terverifikasi! Menyelesaikan autentikasi Firebase Auth…</string>
+
+    <!-- Settings / Profile Menu -->
+    <string name="nav_settings">Pengaturan</string>
+    <string name="settings_title">Pengaturan Studio</string>
+    <string name="settings_logout">Logout</string>
+    <string name="settings_delete_permanent">Hapus Akun Permanen</string>
+    <string name="settings_delete_permanent_body">Tindakan ini akan menghapus akun Anda di Firebase Authentication secara permanen (deleteUser) DAN menghapus seluruh proyek, kuota, log keamanan, log OTP di Firestore serta cache lokal perangkat.</string>
+    <string name="settings_deleting_account">Menghapus akun dan seluruh data…</string>
+
+    <!-- Settings Preferences (Options 1-4) -->
+    <string name="settings_section_audio_appearance">Tema, Bahasa &amp; Sinkronisasi Audio</string>
+    <string name="settings_bluetooth_offset_label">Offset Audio Bluetooth: %1$d ms</string>
+    <string name="settings_bluetooth_offset_desc">Geser timing pratinjau 3D (-200 hingga +200 ms) agar visual tetap sinkron dengan headset Bluetooth.</string>
+    <string name="settings_reset_offset">Reset (0 ms)</string>
+    <string name="settings_section_safety">Keamanan Visual &amp; Panduan Layar</string>
+    <string name="settings_flash_limiter_default">Flash Limiter Default (≤ 2/dtk)</string>
+    <string name="settings_flash_limiter_default_desc">Aktifkan pembatas kilatan foto-sensitif secara otomatis pada proyek baru.</string>
+    <string name="settings_safe_area_default">Overlay Safe Area Platform</string>
+    <string name="settings_safe_area_default_desc">Tampilkan batas aman vertikal 9:16 untuk Reels, TikTok, dan Canvas di pratinjau editor 3D.</string>
+    <string name="settings_section_export_cache">Ekspor Default &amp; Cache Lokal</string>
+    <string name="settings_default_preset_label">Preset Ekspor Default</string>
+    <string name="settings_default_preset_desc">Diterapkan otomatis pada proyek offline baru.</string>
+    <string name="settings_cache_label">Cache Media &amp; Render Lokal</string>
+    <string name="settings_cache_size">Memakai %1$s penyimpanan perangkat</string>
+    <string name="settings_clear_cache_button">Hapus Cache</string>
+    <string name="settings_cache_cleared">Cache lokal dibersihkan (%1$s dibebaskan)</string>
+    <string name="settings_section_guide_licenses">Panduan &amp; Lisensi</string>
+    <string name="settings_replay_onboarding">Putar Ulang Panduan Onboarding</string>
+    <string name="settings_replay_onboarding_desc">Lihat kembali panduan 3 langkah tentang sinkronisasi FFT, scene 3D, dan batas keselamatan.</string>
+    <string name="settings_view_licenses">Lisensi Open-Source &amp; Aset</string>
+    <string name="settings_view_licenses_desc">Lihat atribusi font bawaan, AndroidX, OpenGL ES, dan MediaCodec.</string>
+    <string name="settings_licenses_dialog_title">Lisensi &amp; Atribusi</string>
+    <string name="settings_licenses_dialog_body">• Space Grotesk, Inter, JetBrains Mono — SIL Open Font License 1.1 (Google Fonts Bawaan)\n• Jetpack Compose, Room, DataStore, Navigation — Apache License 2.0\n• Android MediaCodec / MediaMuxer &amp; OpenGL ES 3.0 — Android Open Source Project</string>
+    <string name="close">Tutup</string>
+    <string name="export_error_egl">Permukaan grafis (EGL/OpenGL ES 3.0) gagal saat ekspor. Tutup aplikasi video lain lalu coba lagi.</string>
+    <string name="export_error_codec">Encoder video perangkat keras gagal memproses preset ini. Coba ulangi ekspor.</string>
+    <string name="export_error_audio">Gagal men-decode atau mengenkode audio ke MP4. Periksa berkas audio sumber.</string>
+    <string name="export_error_muxer">Gagal menyelesaikan kontainer MP4. Pastikan penyimpanan mencukupi lalu coba lagi.</string>
+    <string name="export_error_io">Tidak dapat menyimpan berkas MP4 hasil ekspor. Periksa ruang penyimpanan perangkat.</string>
+    <string name="otp_error_unexpected">Gagal memverifikasi kode OTP. Minta kode baru lalu coba lagi.</string>
+
+    <!-- Environment, Backdrop & Post-Processing Studio -->
+    <string name="fx_open_studio">Environment &amp; FX</string>
+    <string name="fx_studio_title">Scene, Lingkungan &amp; Post-FX</string>
+    <string name="fx_studio_subtitle">Tersimpan di SceneRenderSnapshot untuk paritas 100% Preview &amp; Ekspor MP4</string>
+    <string name="fx_featured_scenes">Scene 3D Unggulan</string>
+    <string name="fx_all_scenes">Semua Scene Visualizer</string>
+    <string name="fx_environment_title">Lingkungan &amp; Skybox</string>
+    <string name="fx_backdrop_procedural">Gunungan Horizon</string>
+    <string name="fx_backdrop_custom">Gambar Kustom (2D)</string>
+    <string name="fx_upload_gallery">Upload dari Galeri</string>
+    <string name="fx_paste_url">Tempel URL / Clipboard</string>
+    <string name="fx_url_input_label">URL Gambar (HTTPS)</string>
+    <string name="fx_url_input_hint">https://images.example.com/panggung.jpg</string>
+    <string name="fx_paste_clipboard">Tempel</string>
+    <string name="fx_apply_url">Terapkan</string>
+    <string name="fx_clear_backdrop">Hapus</string>
+    <string name="fx_custom_active">Texture latar GL_TEXTURE_2D kustom aktif</string>
+    <string name="fx_custom_missing">Pilih gambar lokal dari Galeri untuk mengaktifkan.</string>
+    <string name="fx_backdrop_loading">Memuat &amp; mengoptimalkan texture latar 2D…</string>
+    <string name="fx_backdrop_opacity">Opasitas Latar: %1$d%%</string>
+    <string name="fx_blending_title">Integrasi 3D &amp; 2D (Blending)</string>
+    <string name="fx_blend_grounded">Bayangan Dasar</string>
+    <string name="fx_blend_alpha">Alpha Blend</string>
+    <string name="fx_blend_additive">Additive Glow</string>
+    <string name="fx_drop_shadow">Bayangan Dasar 3D (Drop Shadow): %1$d%%</string>
+    <string name="fx_post_title">Post-Processing Shader</string>
+    <string name="fx_bloom_intensity">Intensitas Bloom: %1$d%%</string>
+    <string name="fx_fog_density">Kabut Atmosfer (Fog): %1$d%%</string>
+    <string name="fx_vignette_intensity">Fokus Vignette: %1$d%%</string>
+    <string name="fx_parity_badge">Paritas 100% Pratinjau ↔ Ekspor MP4 Aktif</string>
+
+    <!-- Isolated Visual Modes, V1 2D Looks & GPU Diagnostics HUD -->
+    <string name="scene_two_d_moire">Moiré</string>
+    <string name="scene_two_d_string_art">Tali Benang</string>
+    <string name="fx_mode_label">Mode Engine Visual</string>
+    <string name="fx_mode_3d">Scene 3D</string>
+    <string name="fx_mode_2d">Look 2D</string>
+    <string name="fx_2d_isolated_title">Look 2D Terisolasi (V1)</string>
+    <string name="fx_2d_isolated_desc">Jalur 2D terisolasi 1 pass: hanya Look aktif yang dimuat (1 draw call), seluruh mesh dan shader 3D dibebaskan.</string>
+    <string name="hud_toggle_label">HUD GPU</string>
+    <string name="hud_toggle_cd">Tampilkan atau sembunyikan HUD diagnostik render OpenGL</string>
+    <string name="scene_badge_2d">2D Terisolasi • 1 draw call</string>
+    <string name="scene_badge_3d">%1$d partikel</string>
+
+    <!-- Comprehensive CapCut-style Export Settings (ID) -->
+    <string name="export_beta_pro_notice">Peringatan Beta: Fitur Mahkota (2K, 4K &amp; Ultra HD / Aliran Optik) gratis sementara selama masa Beta.</string>
+    <string name="export_resolution_title">Resolusi Video</string>
+    <string name="export_resolution_desc">Menyesuaikan rasio format aktif dengan lebar &amp; tinggi genap untuk MediaCodec (%1$d×%2$d px).</string>
+    <string name="export_crown_cd">Pratinjau fitur Pro</string>
+    <string name="export_fps_title">Laju Bingkai (FPS Tinggi)</string>
+    <string name="export_fps_desc">Diverifikasi oleh MediaCodecInfo perangkat pada resolusi %1$d×%2$d px.</string>
+    <string name="export_fps_probing">Memeriksa dukungan FPS hardware perangkat…</string>
+    <string name="export_fps_unsupported_tooltip">Tidak didukung oleh perangkat ini</string>
+    <string name="export_bitrate_title">Bitrate Video</string>
+    <string name="export_bitrate_recommended">Mbps yang direkomendasikan untuk video ini (%1$d Mbps)</string>
+    <string name="export_bitrate_desc">Bitrate lebih tinggi menjaga detail partikel &amp; gradasi neon tetap tajam (%1$d Mbps).</string>
+    <string name="export_audio_bitrate_title">Bitrate Audio (AAC)</string>
+    <string name="export_audio_bitrate_desc">Mengatur kejernihan audio stereo AAC-LC di dalam kontainer MP4.</string>
+    <string name="export_audio_bitrate_option">%1$d kbps</string>
+    <string name="export_pro_section_title">Peningkatan OpenGL &amp; AI</string>
+    <string name="export_super_res_title">Super Resolution / Ultra HD</string>
+    <string name="export_super_res_desc">Mengaktifkan shader penajaman OpenGL Unsharp Mask sebelum encoding (siap untuk SDK RealCUGAN).</string>
+    <string name="export_optical_flow_title">Optical Flow / Aliran Optik</string>
+    <string name="export_optical_flow_desc">Mengaktifkan Frame Blending FBO OpenGL agar gerakan (terutama FPS rendah) tampak lebih mulus.</string>
+    <string name="export_estimated_file_size">Perkiraan ukuran file: %1$s MB</string>
+    <string name="export_duration_chip">Durasi: %1$s • %2$d FPS</string>
+    <string name="export_cta_button">Export Video</string>
+
+    <!-- 2D Template System, Live Picker & Multi-Media Backgrounds (ID) -->
+    <string name="scene_two_d_template_blob">Blob</string>
+    <string name="scene_two_d_template_horns">Horns</string>
+    <string name="scene_two_d_template_line_discs">Garis &amp; Cakram</string>
+    <string name="scene_two_d_template_square">Persegi &amp; Bilah</string>
+    <string name="scene_two_d_template_triangle">Segitiga</string>
+    <string name="scene_two_d_template_none">Kosong (Latar Saja)</string>
+    <string name="scene_two_d_moire_lens">Lensa Moiré</string>
+
+    <string name="variant_v1_fringe">Fringe</string>
+    <string name="variant_v2_white">Putih</string>
+    <string name="variant_v3_accent">Aksen</string>
+    <string name="variant_v4_warm">Hangat</string>
+
+    <string name="picker_category_templates">Template</string>
+    <string name="picker_category_art">Seni</string>
+    <string name="picker_cancel">Batal</string>
+    <string name="picker_none">Kosong</string>
+    <string name="picker_apply">Terapkan</string>
+    <string name="picker_frozen_notice">Pratinjau grid dijeda agar FPS tetap lancar</string>
+    <string name="picker_open_cta">Buka Pemilih Template Langsung</string>
+    <string name="legacy_moire_migrated_notice">Moiré klasik diperbarui menjadi template Blob baru.</string>
+    <string name="dismiss">Tutup</string>
+
+    <string name="tool_template">Template</string>
+    <string name="tool_audio">Audio</string>
+    <string name="tool_spectrum">Spektrum</string>
+    <string name="tool_effects">Efek</string>
+    <string name="tool_done">Selesai</string>
+
+    <string name="tpl_section_title">Template 2D &amp; Sampul Lagu</string>
+    <string name="tpl_cover_pick">Pilih Gambar Sampul</string>
+    <string name="tpl_cover_clear">Hapus Sampul</string>
+    <string name="tpl_cover_active">Gambar sampul kustom aktif</string>
+    <string name="tpl_cover_default_disc">Memakai cakram inisial judul lagu</string>
+    <string name="tpl_cover_fit_contain">Muat Utuh</string>
+    <string name="tpl_cover_fit_crop">Penuhi</string>
+    <string name="tpl_plate_toggle">Pelat Hitam Latar</string>
+    <string name="tpl_variant_label">Varian Gaya</string>
+    <string name="tpl_size_label">Ukuran Template: %1$.2fx</string>
+    <string name="tpl_sensitivity_label">Sensitivitas Audio: %1$.2fx</string>
+    <string name="tpl_intensity_label">Intensitas Reaksi: %1$.2fx</string>
+    <string name="tpl_rotation_label">Rotasi: %1$d°</string>
+    <string name="tpl_reset_transform">Reset Posisi</string>
+    <string name="tpl_gesture_hint">Geser pratinjau untuk memindah, cubit untuk ubah ukuran</string>
+
+    <string name="fx_backdrop_ocean">Lautan Udara</string>
+    <string name="fx_backdrop_gradient">Gradasi Laut</string>
+    <string name="fx_backdrop_solid">Warna Gelap Solid</string>
+    <string name="fx_upload_media">Pilih Gambar, GIF, atau Video</string>
+    <string name="fx_video_mute_toggle">Bisukan Audio Video</string>
+    <string name="fx_video_unmute_toggle">Nyalakan Audio Video</string>
+    <string name="fx_video_audio_muted">Audio video latar dibisukan</string>
+    <string name="fx_video_audio_active">Audio video latar diputar</string>
+    <string name="fx_dim_label">Gelap Latar (Dim): %1$d%%</string>
+    <string name="fx_blur_label">Blur Latar: %1$.1f px</string>
+    <string name="fx_bw_label">Hitam Putih</string>
+    <string name="fx_negative_label">Negatif</string>
+    <string name="fx_brightness_label">Kecerahan: %1$+.2f</string>
+    <string name="fx_contrast_label">Kontras: %1$.2fx</string>
+    <string name="fx_saturation_label">Saturasi: %1$.2fx</string>
+    <string name="fx_media_fit_label">Penyesuaian Media Kustom</string>
+    <string name="fx_media_fit_crop">Penuhi (Crop)</string>
+    <string name="fx_media_fit_contain">Muat Utuh (Contain)</string>
+    <string name="fx_use_input_video_bg_title">Pakai video input sebagai latar</string>
+    <string name="fx_use_input_video_bg_desc">Matikan untuk kembali ke latar belakang bawaan.</string>
+    <string name="preview_video_bg_turn_off">Matikan latar video (kembali ke bawaan)</string>
+    <string name="preview_video_bg_turn_on">Pakai video input sebagai latar</string>
+</resources>

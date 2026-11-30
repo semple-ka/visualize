@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile, birth-date age-gate status, and beta plan tier.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "birthDateIso": { "type": "string", "description": "YYYY-MM-DD birth date" },
+        "ageGateStatus": { "type": "string", "enum": ["ADULT", "UNDER_18_PENDING_CONSENT"] },
+        "consentStatus": { "type": "string", "enum": ["ACCEPTED", "PARENTAL_REQUIRED"] },
+        "planTier": { "type": "string", "enum": ["FREE_BETA"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "birthDateIso", "ageGateStatus", "consentStatus", "planTier", "createdAt", "updatedAt"]
+    },
+    "CloudProject": {
+      "title": "CloudProject",
+      "description": "Music visualizer project metadata, format, canvas segment, mappings, and keyframes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "formatPreset": { "type": "string", "enum": ["CANVAS", "TIKTOK", "REELS", "SHORTS", "YOUTUBE", "SQUARE"] },
+        "durationMs": { "type": "integer" },
+        "audioHash": { "type": "string" },
+        "seed": { "type": "integer" },
+        "activeSceneId": { "type": "string" },
+        "resolutionWidth": { "type": "integer" },
+        "resolutionHeight": { "type": "integer" },
+        "fps": { "type": "integer" },
+        "trimStartMs": { "type": "integer" },
+        "trimEndMs": { "type": "integer" },
+        "canvasStartMs": { "type": "integer" },
+        "canvasDurationMs": { "type": "integer" },
+        "canvasLoopMode": { "type": "string", "enum": ["CONTINUOUS_LOOP", "HARD_CUT", "REBOUND"] },
+        "canvasIncludeAudio": { "type": "boolean" },
+        "limiterEnabled": { "type": "boolean" },
+        "latencyOffsetMs": { "type": "integer" },
+        "rightsDeclared": { "type": "boolean" },
+        "version": { "type": "integer" },
+        "mappings": { "type": "array" },
+        "keyframes": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "title", "formatPreset", "durationMs", "audioHash", "seed",
+        "activeSceneId", "resolutionWidth", "resolutionHeight", "fps",
+        "trimStartMs", "trimEndMs", "canvasStartMs", "canvasDurationMs",
+        "canvasLoopMode", "canvasIncludeAudio", "limiterEnabled", "latencyOffsetMs",
+        "rightsDeclared", "version", "mappings", "keyframes", "createdAt", "updatedAt"
+      ]
+    },
+    "UsageQuota": {
+      "title": "UsageQuota",
+      "description": "Monthly export and storage quota counters for Free Beta enforcement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "periodKey": { "type": "string" },
+        "exportsUsed": { "type": "integer" },
+        "canvasExportsUsed": { "type": "integer" },
+        "storageBytesUsed": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "periodKey", "exportsUsed", "canvasExportsUsed", "storageBytesUsed", "createdAt", "updatedAt"]
+    },
+    "SafetyEvent": {
+      "title": "SafetyEvent",
+      "description": "Audit log when photosensitive Flash Limiter is toggled.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["LIMITER_DISABLED", "LIMITER_ENABLED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectId", "eventType", "createdAt"]
+    },
+    "ExportMetadata": {
+      "title": "ExportMetadata",
+      "description": "Export telemetry metadata without any audio content or filenames.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "preset": { "type": "string" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "fps": { "type": "integer" },
+        "status": { "type": "string", "enum": ["SUCCEEDED", "FAILED", "CANCELLED"] },
+        "durationSeconds": { "type": "number" },
+        "sizeBytes": { "type": "integer" },
+        "errorCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectId", "preset", "width", "height", "fps", "status", "durationSeconds", "sizeBytes", "createdAt"]
+    },
+    "OtpChallenge": {
+      "title": "OtpChallenge",
+      "description": "Hashed 6-digit email OTP verification challenge with 5-minute TTL.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "otpSha256": { "type": "string" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "attemptCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "VERIFIED", "EXPIRED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "otpSha256", "expiresAtEpochMs", "attemptCount", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and age-gate metadata"
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CloudProject" },
+      "description": "User-owned visualizer projects synced via WorkManager"
+    },
+    "/users/{userId}/usage/{periodKey}": {
+      "schema": { "$ref": "#/entities/UsageQuota" },
+      "description": "Monthly export and storage quota counters"
+    },
+    "/users/{userId}/safetyEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/SafetyEvent" },
+      "description": "Flash limiter audit events"
+    },
+    "/users/{userId}/exportMetadata/{exportId}": {
+      "schema": { "$ref": "#/entities/ExportMetadata" },
+      "description": "Metadata-only export telemetry records"
+    },
+    "/users/{userId}/otpChallenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/OtpChallenge" },
+      "description": "Owner-scoped hashed OTP verification records with 5-minute TTL"
+    }
+  }
+}

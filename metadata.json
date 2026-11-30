@@ -1,0 +1,6 @@
+{
+  "name": "SonicForge 3D",
+  "description": "Deterministic 3D music visualizer studio for Spotify Canvas, Reels, TikTok, Shorts, and YouTube with offline FFT analysis, Flash Limiter, and hybrid cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

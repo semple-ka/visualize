@@ -1,0 +1,395 @@
+<resources>
+    <string name="app_name">SonicForge 3D</string>
+
+    <!-- Onboarding & Auth -->
+    <string name="badge_free_beta">Free Beta</string>
+    <string name="badge_coming_soon">Coming Soon</string>
+    <string name="auth_headline">Turn songs into deterministic 3D music videos</string>
+    <string name="auth_subhead">Offline FFT analysis, 8 OpenGL ES 3D scenes, Spotify Canvas 1080×1920 preset, and built-in photosensitive protection.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_cancelled">Sign-in was cancelled. Tap to try again.</string>
+    <string name="auth_dob_label">Date of Birth (YYYY-MM-DD)</string>
+    <string name="auth_dob_hint">1998-05-15</string>
+    <string name="auth_dob_invalid">Enter a valid birth date (YYYY-MM-DD).</string>
+    <string name="auth_terms_checkbox">I accept the Terms of Use and Privacy Notice</string>
+    <string name="auth_under18_title">Parental Consent Required (Under 18)</string>
+    <string name="auth_under18_body">Accounts for users under 18 require verified parent/guardian consent before uploading or syncing audio data. (Pre-launch structural gate — BLOCKER)</string>
+    <string name="auth_continue">Continue to Studio</string>
+
+    <!-- First-time 3-step guide -->
+    <string name="guide_skip">Skip</string>
+    <string name="guide_next">Next</string>
+    <string name="guide_done">Get Started</string>
+    <string name="guide_step1_title">1. Audio is Source of Truth</string>
+    <string name="guide_step1_desc">Tracks are decoded to 48 kHz stereo PCM and pre-analyzed offline with custom Hann-window FFT so preview and export stay in sync.</string>
+    <string name="guide_step2_title">2. 8 Reactive 3D Scenes &amp; Canvas</string>
+    <string name="guide_step2_desc">Pick any scene, map Bass, Kick, Snare, Beat, Energy, or Treble, and export 1080×1920 Spotify Canvas loops without a watermark.</string>
+    <string name="guide_step3_title">3. Photosensitive Safety First</string>
+    <string name="guide_step3_desc">The Flash Limiter is enabled by default to hold flashes at or below 2 per second in any 1-second sliding window.</string>
+
+    <!-- Navigation -->
+    <string name="nav_projects">Projects</string>
+    <string name="nav_import">New Track</string>
+    <string name="nav_account">Account</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Your Projects</string>
+    <string name="dashboard_new_project">New Project</string>
+    <string name="dashboard_empty_title">No visualizer projects yet</string>
+    <string name="dashboard_empty_body">Import an MP3, WAV, or FLAC track to build your first 3D video or Spotify Canvas.</string>
+    <string name="quota_projects">Projects: %1$d / %2$d</string>
+    <string name="quota_exports">Exports this month: %1$d / %2$d</string>
+    <string name="quota_canvas">Free Canvas: %1$d / %2$d</string>
+    <string name="quota_storage">Storage: %1$s / %2$s</string>
+    <string name="sync_synced">Synced</string>
+    <string name="sync_saving">Saving…</string>
+    <string name="sync_offline">Offline Pending</string>
+    <string name="sync_conflict">Sync Conflict</string>
+    <string name="conflict_dialog_title">Cloud Sync Conflict</string>
+    <string name="conflict_dialog_body">A newer version of \"%1$s\" exists in the cloud. Choose how to resolve:</string>
+    <string name="conflict_keep_mine">Keep Mine</string>
+    <string name="conflict_use_cloud">Use Cloud</string>
+    <string name="conflict_save_copy">Save as Copy</string>
+    <string name="action_open">Open</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_delete">Delete</string>
+    <string name="delete_project_confirm_title">Delete Project?</string>
+    <string name="delete_project_confirm_body">Delete \"%1$s\" permanently from this device?</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+
+    <!-- Audio Import & Analysis -->
+    <string name="import_title">Import &amp; Analyze Audio</string>
+    <string name="import_pick_audio">Select Audio or Video (MP3, WAV, FLAC, MP4)</string>
+    <string name="import_limits_note">Audio and video tracks are decoded offline to 48 kHz stereo PCM with no track, duration, or monthly caps — limited only by your device.</string>
+    <string name="import_rights_checkbox">I confirm I hold the rights or license to use this audio track.</string>
+    <string name="import_project_title_label">Project Title</string>
+    <string name="import_preview_title">Audio Preview</string>
+    <string name="import_preview_play">Play audio preview</string>
+    <string name="import_preview_pause">Pause audio preview</string>
+    <string name="import_preview_loading">Preparing audio preview…</string>
+    <string name="import_preview_error">Preview unavailable for this media source.</string>
+    <string name="import_preview_seek">Seek audio preview</string>
+    <string name="import_video_backdrop_title">Use video as preview background</string>
+    <string name="import_video_backdrop_desc">By default the preview background matches the video you send. You can turn it off manually anytime to return to default.</string>
+    <string name="error_video_no_audio">The selected video has no audio track. Choose a video with audio or an audio file.</string>
+    <string name="import_stage_reading">Reading media file…</string>
+    <string name="import_stage_decoding">Decoding 48 kHz stereo PCM…</string>
+    <string name="import_stage_analyzing">Running FFT &amp; onset pre-analysis…</string>
+    <string name="import_stage_saving">Saving Timeline v2…</string>
+    <string name="import_clipping_warning">Peak clipping detected: audio touches 0 dBFS at %1$d points. Visuals can still be created.</string>
+    <string name="import_bpm_estimate">Est. %1$d BPM</string>
+    <string name="error_audio_too_long">Track is %1$s and could not be processed within available device memory.</string>
+    <string name="error_audio_too_large">File exceeds available device storage or memory capacity. Free some space and try again.</string>
+    <string name="error_audio_decode_failed">This file could not be decoded. Try another audio file or a video with an audio track.</string>
+
+    <!-- Studio Editor -->
+    <string name="editor_tab_scenes">Scenes</string>
+    <string name="editor_tab_mapping">Mapping</string>
+    <string name="editor_tab_timeline">Timeline</string>
+    <string name="editor_tab_settings">Safety</string>
+    <string name="editor_export_cta">Export</string>
+    <string name="editor_undo">Undo</string>
+    <string name="editor_redo">Redo</string>
+    <string name="editor_play">Play</string>
+    <string name="editor_pause">Pause</string>
+    <string name="editor_seek_back">Back 1 second</string>
+    <string name="editor_seek_forward">Forward 1 second</string>
+    <string name="editor_seek_start">Jump to start</string>
+    <string name="editor_seek_end">Jump to end</string>
+    <string name="editor_preview_cd">3D music visualizer preview</string>
+    <string name="editor_fps_badge">%1$d FPS</string>
+    <string name="editor_adaptive_quality_notice">Adaptive quality lowered particle density to keep preview smooth.</string>
+
+    <!-- 8 Scenes -->
+    <string name="scene_neon_tunnel">Neon Tunnel</string>
+    <string name="scene_geometric_core">Geometric Core</string>
+    <string name="scene_orbital_nebula">Orbital Nebula</string>
+    <string name="scene_terrain_grid">Audio Terrain</string>
+    <string name="scene_cyber_prism">Cyber Prism</string>
+    <string name="scene_harmonic_sphere">Wave Sphere</string>
+    <string name="scene_starfield_warp">Starfield Warp</string>
+    <string name="scene_ambient_horizon">Ambient Horizon (Non-reactive)</string>
+    <string name="scene_gunungan_horizon">Gunungan Horizon</string>
+    <string name="scene_neon_stage">Neon Stage</string>
+
+    <!-- Mapping Editor -->
+    <string name="mapping_add">Add Mapping</string>
+    <string name="mapping_no_tau_note">Smoothing (80 ms attack / 250 ms release) is pre-computed in Timeline v2.</string>
+    <string name="mapping_stem_disabled">Requires stem separation (Post-MVP V1)</string>
+    <string name="mapping_source">Source</string>
+    <string name="mapping_target">Target</string>
+    <string name="mapping_curve">Curve</string>
+    <string name="mapping_min">Min</string>
+    <string name="mapping_max">Max</string>
+    <string name="mapping_threshold">Threshold</string>
+
+    <!-- Timeline & Canvas -->
+    <string name="timeline_trim_range">Trim: %1$s – %2$s</string>
+    <string name="timeline_add_keyframe">Add Keyframe at Playhead</string>
+    <string name="timeline_keyframe_invalid">Keyframe timestamp must stay inside track duration.</string>
+    <string name="timeline_keyframe_scene">Scene</string>
+    <string name="timeline_keyframe_intensity">Intensity: %1$.2fx</string>
+    <string name="canvas_section_title">Spotify Canvas Segment (1080×1920)</string>
+    <string name="canvas_start_sec">Start: %1$s</string>
+    <string name="canvas_duration_sec">Loop Duration: %1$d s (3–8 s)</string>
+    <string name="canvas_loop_continuous">Continuous Loop (200 ms crossfade)</string>
+    <string name="canvas_loop_hard_cut">Hard Cut</string>
+    <string name="canvas_loop_rebound">Rebound (Ping-pong loop)</string>
+    <string name="canvas_rebound_disabled">Rebound is disabled for audio-reactive scenes to preserve beat sync.</string>
+    <string name="canvas_include_audio">Include audio track (default OFF for Canvas upload test)</string>
+
+    <!-- Safety & Settings -->
+    <string name="safety_flash_limiter">Photosensitive Flash Limiter (≤ 2/sec)</string>
+    <string name="safety_flash_limiter_desc">Pre-schedules and caps luminance flashes across any 1-second window.</string>
+    <string name="safety_reduced_motion_active">System Reduced Motion detected — Flash Limiter enabled by default (tap switch to override).</string>
+    <string name="safety_disable_warning_title">Disable Flash Limiter?</string>
+    <string name="safety_disable_warning_body">Disabling the Flash Limiter can produce rapid brightness flashes exceeding 2/second, which may trigger photosensitive reactions. This change is logged.</string>
+    <string name="safety_disable_confirm">Disable Anyway</string>
+    <string name="safety_latency_offset">Bluetooth Audio Offset: %1$d ms</string>
+    <string name="safety_safe_area_toggle">Show Platform Safe Area Overlay</string>
+    <string name="safety_safe_area_note">Overlay margins (top 250, bottom 484, right 150, left 60 on 1080×1920) are estimates, not official specs.</string>
+
+    <!-- Export -->
+    <string name="export_title">Deterministic MP4 Export</string>
+    <string name="export_preset_label">Output Format Preset</string>
+    <string name="export_1080p_locked">1080p Standard requires Producer (Coming Soon). Free Beta exports 720p + watermark, except Spotify Canvas (1080×1920, no watermark).</string>
+    <string name="export_summary_res">Resolution: %1$d×%2$d • %3$d FPS • BT.709 H.264</string>
+    <string name="export_summary_size">Est. size: ~%1$s • Duration: %2$s</string>
+    <string name="export_start">Start MP4 Export</string>
+    <string name="export_resume">Resume from Checkpoint (%1$d%%)</string>
+    <string name="export_cancel">Cancel Export</string>
+    <string name="export_progress_frame">Encoding frame %1$d of %2$d (%3$d%%)</string>
+    <string name="export_stage_warmup">Warming up deterministic simulation from t=0…</string>
+    <string name="export_stage_encoding">Rendering &amp; muxing MP4 (moov faststart)…</string>
+    <string name="export_success_title">Export Ready</string>
+    <string name="export_save_gallery">Save to Device Movies</string>
+    <string name="export_share">Share MP4</string>
+    <string name="export_saved_toast">Saved to Movies/SonicForge3D</string>
+    <string name="error_quota_export">Monthly export quota reached (%1$d of %2$d).</string>
+    <string name="error_quota_canvas">Free Beta allows 1 watermark-free Canvas export per month (%1$d of %2$d used).</string>
+    <string name="error_export_interrupted">Export paused at %1$d%%. Resume from last 60-frame checkpoint or restart.</string>
+
+    <!-- Account -->
+    <string name="account_title">Account &amp; Preferences</string>
+    <string name="account_plan_active">Active Plan: Free Beta</string>
+    <string name="account_tier_producer">Producer — Unlimited projects, 1080p, no watermark, 5 GB</string>
+    <string name="account_tier_studio">Studio — Priority queue, 6-stem &amp; alpha export (V1)</string>
+    <string name="account_theme_label">Theme</string>
+    <string name="theme_dark">Dark Studio</string>
+    <string name="theme_light">Light Studio</string>
+    <string name="theme_system">Follow System</string>
+    <string name="account_language_label">Language</string>
+    <string name="lang_system">System Default</string>
+    <string name="lang_english">English</string>
+    <string name="lang_indonesian">Bahasa Indonesia</string>
+    <string name="account_sign_out">Sign Out</string>
+    <string name="account_delete">Delete Account &amp; Data</string>
+    <string name="account_delete_confirm_title">Delete Account Permanently?</string>
+    <string name="account_delete_confirm_body">All cloud profile records, projects, and safety logs will be deleted and local projects cleared.</string>
+    <string name="export_flashes_badge">Measured max flashes/sec: %1$d (limit 2)</string>
+    <string name="export_error_storage">Not enough free device storage to complete export. Free some space and try again.</string>
+    <string name="export_error_generic">Export failed. Check available device storage and try again.</string>
+    <string name="back">Back</string>
+    <string name="mapping_enabled">Active</string>
+
+    <!-- Other Email & OTP Auth -->
+    <string name="auth_or_divider">Or</string>
+    <string name="auth_other_email_label">Enter Another Email</string>
+    <string name="auth_other_email_hint">artist@studio.com</string>
+    <string name="auth_email_continue">Continue</string>
+    <string name="auth_email_invalid">Enter a valid email address.</string>
+    <string name="otp_screen_title">OTP Verification</string>
+    <string name="otp_screen_subtitle">Enter the 6-digit verification code for %1$s</string>
+    <string name="otp_beta_preview_title">Beta Test OTP Preview (5-min expiry)</string>
+    <string name="otp_beta_preview_code">Test Code: %1$s</string>
+    <string name="otp_console_guide_body">Production email OTP delivery requires enabling Email Link / Custom Auth in Firebase Console with a server email sender. In Beta preview, verify the 6-digit code below and link via Google Sign-In to create your Firebase Auth session and save the verified challenge to Firestore.</string>
+    <string name="otp_expires_in">Expires in %1$s</string>
+    <string name="otp_expired_badge">Code Expired</string>
+    <string name="otp_input_label">6-Digit OTP Code</string>
+    <string name="otp_verify_button">Verify &amp; Sign In</string>
+    <string name="otp_resend_button">Resend 6-Digit Code</string>
+    <string name="otp_error_invalid">Incorrect OTP code. %1$d attempts remaining.</string>
+    <string name="otp_error_expired">This OTP code has expired (5 min limit). Tap Resend for a new code.</string>
+    <string name="otp_error_too_many_attempts">Too many failed attempts. Request a new 6-digit OTP code.</string>
+    <string name="otp_verified_prompt">OTP verified! Completing Firebase Auth sign-in…</string>
+
+    <!-- Settings / Profile Menu -->
+    <string name="nav_settings">Settings</string>
+    <string name="settings_title">Studio Settings</string>
+    <string name="settings_logout">Logout</string>
+    <string name="settings_delete_permanent">Delete Account Permanently</string>
+    <string name="settings_delete_permanent_body">This will permanently remove your Firebase Authentication account (deleteUser) and erase all Firestore projects, usage quotas, safety logs, OTP logs, and local device files.</string>
+    <string name="settings_deleting_account">Deleting account and all data…</string>
+
+    <!-- Settings Preferences (Options 1-4) -->
+    <string name="settings_section_audio_appearance">Appearance, Language &amp; Audio Sync</string>
+    <string name="settings_bluetooth_offset_label">Bluetooth Audio Offset: %1$d ms</string>
+    <string name="settings_bluetooth_offset_desc">Shift 3D preview timing (-200 to +200 ms) so visuals stay synced with Bluetooth headphones.</string>
+    <string name="settings_reset_offset">Reset (0 ms)</string>
+    <string name="settings_section_safety">Visual Safety &amp; Screen Guides</string>
+    <string name="settings_flash_limiter_default">Flash Limiter Default (≤ 2/sec)</string>
+    <string name="settings_flash_limiter_default_desc">Automatically enable photosensitive luminance limiting on newly imported projects.</string>
+    <string name="settings_safe_area_default">Platform Safe Area Overlay</string>
+    <string name="settings_safe_area_default_desc">Show vertical 9:16 Reels, TikTok, and Canvas safe margins inside the 3D editor preview.</string>
+    <string name="settings_section_export_cache">Default Export &amp; Local Cache</string>
+    <string name="settings_default_preset_label">Default Export Preset</string>
+    <string name="settings_default_preset_desc">Applied automatically to newly created offline projects.</string>
+    <string name="settings_cache_label">Local Media &amp; Render Cache</string>
+    <string name="settings_cache_size">Using %1$s on device storage</string>
+    <string name="settings_clear_cache_button">Clear Cache</string>
+    <string name="settings_cache_cleared">Local cache cleared (%1$s freed)</string>
+    <string name="settings_section_guide_licenses">Guide &amp; Licenses</string>
+    <string name="settings_replay_onboarding">Replay Onboarding Guide</string>
+    <string name="settings_replay_onboarding_desc">Review the 3-step guide for FFT audio sync, 3D scenes, and safety limits.</string>
+    <string name="settings_view_licenses">Open-Source &amp; Asset Licenses</string>
+    <string name="settings_view_licenses_desc">View attributions for bundled fonts, AndroidX, OpenGL ES, and MediaCodec.</string>
+    <string name="settings_licenses_dialog_title">Licenses &amp; Attributions</string>
+    <string name="settings_licenses_dialog_body">• Space Grotesk, Inter, JetBrains Mono — SIL Open Font License 1.1 (Bundled Google Fonts)\n• Jetpack Compose, Room, DataStore, Navigation — Apache License 2.0\n• Android MediaCodec / MediaMuxer &amp; OpenGL ES 3.0 — Android Open Source Project</string>
+    <string name="close">Close</string>
+    <string name="export_error_egl">Graphics surface (EGL/OpenGL ES 3.0) failed during export. Close other video apps and try again.</string>
+    <string name="export_error_codec">Hardware video encoder rejected this preset. Try closing background apps or re-exporting.</string>
+    <string name="export_error_audio">Failed to decode or encode the audio track for MP4 muxing. Check the source audio file.</string>
+    <string name="export_error_muxer">Failed to finalize the MP4 container. Free device storage and retry.</string>
+    <string name="export_error_io">Could not save the exported MP4 file. Check free device storage.</string>
+    <string name="otp_error_unexpected">Could not verify the OTP challenge. Request a new code and try again.</string>
+
+    <!-- Environment, Backdrop & Post-Processing Studio -->
+    <string name="fx_open_studio">Environment &amp; FX</string>
+    <string name="fx_studio_title">Scene, Environment &amp; Post-FX</string>
+    <string name="fx_studio_subtitle">Saved to SceneRenderSnapshot for 100% Preview &amp; MP4 Export parity</string>
+    <string name="fx_featured_scenes">Featured 3D Scenes</string>
+    <string name="fx_all_scenes">All Visualizer Scenes</string>
+    <string name="fx_environment_title">Environment &amp; Skybox</string>
+    <string name="fx_backdrop_procedural">Gunungan Horizon</string>
+    <string name="fx_backdrop_custom">Custom Image (2D)</string>
+    <string name="fx_upload_gallery">Upload from Gallery</string>
+    <string name="fx_paste_url">Paste URL / Clipboard</string>
+    <string name="fx_url_input_label">Image URL (HTTPS)</string>
+    <string name="fx_url_input_hint">https://images.example.com/stage.jpg</string>
+    <string name="fx_paste_clipboard">Paste</string>
+    <string name="fx_apply_url">Apply</string>
+    <string name="fx_clear_backdrop">Remove</string>
+    <string name="fx_custom_active">Custom GL_TEXTURE_2D backdrop active</string>
+    <string name="fx_custom_missing">Select a local image from Gallery to activate.</string>
+    <string name="fx_backdrop_loading">Decoding &amp; optimizing 2D backdrop texture…</string>
+    <string name="fx_backdrop_opacity">Backdrop Opacity: %1$d%%</string>
+    <string name="fx_blending_title">3D &amp; 2D Integration (Blending)</string>
+    <string name="fx_blend_grounded">Grounded Shadow</string>
+    <string name="fx_blend_alpha">Alpha Blend</string>
+    <string name="fx_blend_additive">Additive Glow</string>
+    <string name="fx_drop_shadow">3D Ground Drop Shadow: %1$d%%</string>
+    <string name="fx_post_title">Post-Processing Shaders</string>
+    <string name="fx_bloom_intensity">Bloom Glow: %1$d%%</string>
+    <string name="fx_fog_density">Atmospheric Fog: %1$d%%</string>
+    <string name="fx_vignette_intensity">Vignette Focus: %1$d%%</string>
+    <string name="fx_parity_badge">100% Preview ↔ MP4 Export Parity Active</string>
+
+    <!-- Isolated Visual Modes, V1 2D Looks & GPU Diagnostics HUD -->
+    <string name="scene_two_d_moire">Moiré</string>
+    <string name="scene_two_d_string_art">String Art</string>
+    <string name="fx_mode_label">Visual Engine Mode</string>
+    <string name="fx_mode_3d">3D Scenes</string>
+    <string name="fx_mode_2d">2D Looks</string>
+    <string name="fx_2d_isolated_title">Isolated 2D Looks (V1)</string>
+    <string name="fx_2d_isolated_desc">Single-pass isolated 2D pipeline: mounts only the active look (1 draw call) and frees all 3D meshes and shaders.</string>
+    <string name="hud_toggle_label">GPU HUD</string>
+    <string name="hud_toggle_cd">Toggle OpenGL render diagnostics HUD</string>
+    <string name="scene_badge_2d">2D Isolated • 1 draw call</string>
+    <string name="scene_badge_3d">%1$d particles</string>
+
+    <!-- Comprehensive CapCut-style Export Settings -->
+    <string name="export_beta_pro_notice">Pro features (2K, 4K &amp; Ultra HD / Optical Flow) are temporarily free during Beta.</string>
+    <string name="export_resolution_title">Resolution</string>
+    <string name="export_resolution_desc">Scales to your active format aspect ratio with even MediaCodec pixel dimensions (%1$d×%2$d px).</string>
+    <string name="export_crown_cd">Pro feature preview</string>
+    <string name="export_fps_title">Frame Rate (FPS)</string>
+    <string name="export_fps_desc">Checked against your device H.264 MediaCodec encoder at %1$d×%2$d px.</string>
+    <string name="export_fps_probing">Checking device MediaCodec FPS support…</string>
+    <string name="export_fps_unsupported_tooltip">Not supported by this device</string>
+    <string name="export_bitrate_title">Video Bitrate</string>
+    <string name="export_bitrate_recommended">Recommended Mbps for this video (%1$d Mbps)</string>
+    <string name="export_bitrate_desc">Higher Mbps improves fine particle &amp; neon gradient clarity at %1$d Mbps.</string>
+    <string name="export_audio_bitrate_title">Audio Bitrate (AAC)</string>
+    <string name="export_audio_bitrate_desc">Controls AAC-LC stereo audio fidelity in the muxed MP4 container.</string>
+    <string name="export_audio_bitrate_option">%1$d kbps</string>
+    <string name="export_pro_section_title">OpenGL &amp; AI Enhancements</string>
+    <string name="export_super_res_title">Super Resolution / Ultra HD</string>
+    <string name="export_super_res_desc">Runs an OpenGL ES 3.0 Unsharp Mask sharpening pass before encoding (plug-ready for RealCUGAN AI SDK).</string>
+    <string name="export_optical_flow_title">Optical Flow</string>
+    <string name="export_optical_flow_desc">Enables OpenGL FBO temporal frame blending for smoother motion across lower frame rates.</string>
+    <string name="export_estimated_file_size">Estimated file size: %1$s MB</string>
+    <string name="export_duration_chip">Duration: %1$s • %2$d FPS</string>
+    <string name="export_cta_button">Export Video</string>
+
+    <!-- 2D Template System, Live Picker & Multi-Media Backgrounds -->
+    <string name="scene_two_d_template_blob">Blob</string>
+    <string name="scene_two_d_template_horns">Horns</string>
+    <string name="scene_two_d_template_line_discs">Line &amp; Discs</string>
+    <string name="scene_two_d_template_square">Square &amp; Slivers</string>
+    <string name="scene_two_d_template_triangle">Triangle</string>
+    <string name="scene_two_d_template_none">None (Background Only)</string>
+    <string name="scene_two_d_moire_lens">Moiré Lens</string>
+
+    <string name="variant_v1_fringe">Fringe</string>
+    <string name="variant_v2_white">White</string>
+    <string name="variant_v3_accent">Accent</string>
+    <string name="variant_v4_warm">Warm</string>
+
+    <string name="picker_category_templates">Templates</string>
+    <string name="picker_category_art">Art</string>
+    <string name="picker_cancel">Cancel</string>
+    <string name="picker_none">None</string>
+    <string name="picker_apply">Apply</string>
+    <string name="picker_frozen_notice">Live thumbnails paused to keep FPS smooth</string>
+    <string name="picker_open_cta">Open Live Template Picker</string>
+    <string name="legacy_moire_migrated_notice">Classic Moiré was upgraded to the new Blob template.</string>
+    <string name="dismiss">Dismiss</string>
+
+    <string name="tool_template">Template</string>
+    <string name="tool_audio">Audio</string>
+    <string name="tool_spectrum">Spectrum</string>
+    <string name="tool_effects">Effects</string>
+    <string name="tool_done">Done</string>
+
+    <string name="tpl_section_title">2D Template &amp; Cover Artwork</string>
+    <string name="tpl_cover_pick">Pick Cover Image</string>
+    <string name="tpl_cover_clear">Clear Cover</string>
+    <string name="tpl_cover_active">Custom cover artwork active</string>
+    <string name="tpl_cover_default_disc">Using generated initial-letter disc</string>
+    <string name="tpl_cover_fit_contain">Fit: Contain</string>
+    <string name="tpl_cover_fit_crop">Fit: Fill</string>
+    <string name="tpl_plate_toggle">Backing Black Plate</string>
+    <string name="tpl_variant_label">Style Variant</string>
+    <string name="tpl_size_label">Template Size: %1$.2fx</string>
+    <string name="tpl_sensitivity_label">Audio Sensitivity: %1$.2fx</string>
+    <string name="tpl_intensity_label">Reaction Intensity: %1$.2fx</string>
+    <string name="tpl_rotation_label">Rotation: %1$d°</string>
+    <string name="tpl_reset_transform">Reset Position</string>
+    <string name="tpl_gesture_hint">Drag preview to move, pinch to resize</string>
+
+    <string name="fx_backdrop_ocean">Aerial Ocean</string>
+    <string name="fx_backdrop_gradient">Ocean Gradient</string>
+    <string name="fx_backdrop_solid">Solid Dark</string>
+    <string name="fx_upload_media">Pick Image, GIF, or Video</string>
+    <string name="fx_video_mute_toggle">Mute Video Audio</string>
+    <string name="fx_video_unmute_toggle">Unmute Video Audio</string>
+    <string name="fx_video_audio_muted">Background video audio is muted</string>
+    <string name="fx_video_audio_active">Background video audio is playing</string>
+    <string name="fx_dim_label">Background Dim: %1$d%%</string>
+    <string name="fx_blur_label">Background Blur: %1$.1f px</string>
+    <string name="fx_bw_label">Black &amp; White</string>
+    <string name="fx_negative_label">Negative</string>
+    <string name="fx_brightness_label">Brightness: %1$+.2f</string>
+    <string name="fx_contrast_label">Contrast: %1$.2fx</string>
+    <string name="fx_saturation_label">Saturation: %1$.2fx</string>
+    <string name="fx_media_fit_label">Custom Media Fit</string>
+    <string name="fx_media_fit_crop">Fill (Crop)</string>
+    <string name="fx_media_fit_contain">Fit (Contain)</string>
+    <string name="fx_use_input_video_bg_title">Use sent video as background</string>
+    <string name="fx_use_input_video_bg_desc">Turn off to return to the default background.</string>
+    <string name="preview_video_bg_turn_off">Turn off video background (return to default)</string>
+    <string name="preview_video_bg_turn_on">Use sent video as background</string>
+</resources>

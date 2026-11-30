@@ -1,0 +1,299 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.birthDateIso is string &&
+             data.birthDateIso.size() == 10 &&
+             data.birthDateIso.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+             data.ageGateStatus in ['ADULT', 'UNDER_18_PENDING_CONSENT'] &&
+             data.consentStatus in ['ACCEPTED', 'PARENTAL_REQUIRED'] &&
+             data.planTier in ['FREE_BETA'];
+    }
+
+    function isValidCloudProject(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.formatPreset in ['CANVAS', 'TIKTOK', 'REELS', 'SHORTS', 'YOUTUBE', 'SQUARE'] &&
+             data.durationMs is int && data.durationMs >= 0 && data.durationMs <= 360000 &&
+             data.audioHash is string && data.audioHash.size() <= 128 &&
+             data.seed is int &&
+             data.activeSceneId is string && data.activeSceneId.size() >= 1 && data.activeSceneId.size() <= 64 &&
+             data.resolutionWidth is int && data.resolutionWidth >= 128 && data.resolutionWidth <= 4096 &&
+             data.resolutionHeight is int && data.resolutionHeight >= 128 && data.resolutionHeight <= 4096 &&
+             data.fps in [24, 30, 60, 90, 120, 144] &&
+             data.trimStartMs is int && data.trimStartMs >= 0 &&
+             data.trimEndMs is int && data.trimEndMs >= data.trimStartMs && data.trimEndMs <= 360000 &&
+             data.canvasStartMs is int && data.canvasStartMs >= 0 &&
+             data.canvasDurationMs is int && data.canvasDurationMs >= 3000 && data.canvasDurationMs <= 8000 &&
+             data.canvasLoopMode in ['CONTINUOUS_LOOP', 'HARD_CUT', 'REBOUND'] &&
+             data.canvasIncludeAudio is bool &&
+             data.limiterEnabled is bool &&
+             data.latencyOffsetMs is int && data.latencyOffsetMs >= -200 && data.latencyOffsetMs <= 200 &&
+             data.rightsDeclared is bool &&
+             data.version is int && data.version >= 1 &&
+             data.mappings is list && data.mappings.size() <= 24 &&
+             (data.mappings.size() == 0 || data.mappings[0] is map) &&
+             data.keyframes is list && data.keyframes.size() <= 100 &&
+             (data.keyframes.size() == 0 || data.keyframes[0] is map) &&
+             (!('sceneSnapshot' in data) || isValidSceneSnapshot(data.sceneSnapshot));
+    }
+
+    function isValidUnitFloat(v) {
+      return (v is int || v is float) && v >= 0 && v <= 1;
+    }
+
+    function isValidSceneSnapshot(s) {
+      return s is map &&
+             s.keys().hasOnly([
+               'sceneId', 'visualMode', 'backdropMode', 'customBackdropUri', 'customBackdropHash',
+               'backdropOpacity', 'foregroundBlendMode', 'dropShadowStrength',
+               'fogDensity', 'bloomIntensity', 'vignetteIntensity'
+             ]) &&
+             s.sceneId is string && s.sceneId.size() >= 1 && s.sceneId.size() <= 64 &&
+             (!('visualMode' in s) || s.visualMode in ['THREE_D', 'TWO_D']) &&
+             s.backdropMode in ['PROCEDURAL_GUNUNGAN', 'CUSTOM_IMAGE'] &&
+             (!('customBackdropUri' in s) || (s.customBackdropUri is string && s.customBackdropUri.size() <= 512)) &&
+             (!('customBackdropHash' in s) || (s.customBackdropHash is string && s.customBackdropHash.size() <= 64)) &&
+             isValidUnitFloat(s.backdropOpacity) &&
+             s.foregroundBlendMode in ['GROUNDED_SHADOW', 'ALPHA_BLEND', 'ADDITIVE_GLOW'] &&
+             isValidUnitFloat(s.dropShadowStrength) &&
+             isValidUnitFloat(s.fogDensity) &&
+             isValidUnitFloat(s.bloomIntensity) &&
+             isValidUnitFloat(s.vignetteIntensity);
+    }
+
+    function isValidUsageQuota(data, userId, periodKey) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.periodKey is string &&
+             data.periodKey == periodKey &&
+             data.periodKey.size() == 7 &&
+             data.periodKey.matches('^[0-9]{4}-[0-9]{2}$') &&
+             data.exportsUsed is int && data.exportsUsed >= 0 && data.exportsUsed <= 1000 &&
+             data.canvasExportsUsed is int && data.canvasExportsUsed >= 0 && data.canvasExportsUsed <= 1000 &&
+             data.storageBytesUsed is int && data.storageBytesUsed >= 0 && data.storageBytesUsed <= 10737418240;
+    }
+
+    function isValidSafetyEvent(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.projectId is string && data.projectId.size() >= 1 && data.projectId.size() <= 128 &&
+             data.eventType in ['LIMITER_DISABLED', 'LIMITER_ENABLED'];
+    }
+
+    function isValidExportMetadata(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.projectId is string && data.projectId.size() >= 1 && data.projectId.size() <= 128 &&
+             data.preset in ['CANVAS', 'TIKTOK', 'REELS', 'SHORTS', 'YOUTUBE', 'SQUARE'] &&
+             data.width is int && data.width >= 128 && data.width <= 4096 &&
+             data.height is int && data.height >= 128 && data.height <= 4096 &&
+             data.fps in [24, 30, 60, 90, 120, 144] &&
+             data.status in ['SUCCEEDED', 'FAILED', 'CANCELLED'] &&
+             (data.durationSeconds is int || data.durationSeconds is float) &&
+             data.durationSeconds >= 0 && data.durationSeconds <= 360 &&
+             data.sizeBytes is int && data.sizeBytes >= 0 &&
+             (!('errorCode' in data) || (data.errorCode is string && data.errorCode.size() <= 64));
+    }
+
+    function isValidOtpChallenge(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+             data.otpSha256 is string && data.otpSha256.size() == 64 &&
+             data.expiresAtEpochMs is int && data.expiresAtEpochMs > 0 &&
+             data.attemptCount is int && data.attemptCount >= 0 && data.attemptCount <= 5 &&
+             data.status in ['PENDING', 'VERIFIED', 'EXPIRED'];
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'birthDateIso', 'ageGateStatus', 'consentStatus', 'planTier', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'birthDateIso', 'ageGateStatus', 'consentStatus', 'planTier', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['birthDateIso', 'ageGateStatus', 'consentStatus', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /projects/{projectId} {
+        allow get: if isOwner(userId) && isValidId(projectId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(projectId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'formatPreset', 'durationMs', 'audioHash', 'seed',
+                           'activeSceneId', 'resolutionWidth', 'resolutionHeight', 'fps',
+                           'trimStartMs', 'trimEndMs', 'canvasStartMs', 'canvasDurationMs',
+                           'canvasLoopMode', 'canvasIncludeAudio', 'limiterEnabled', 'latencyOffsetMs',
+                           'rightsDeclared', 'version', 'mappings', 'keyframes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'formatPreset', 'durationMs', 'audioHash', 'seed',
+                           'activeSceneId', 'sceneSnapshot', 'resolutionWidth', 'resolutionHeight', 'fps',
+                           'trimStartMs', 'trimEndMs', 'canvasStartMs', 'canvasDurationMs',
+                           'canvasLoopMode', 'canvasIncludeAudio', 'limiterEnabled', 'latencyOffsetMs',
+                           'rightsDeclared', 'version', 'mappings', 'keyframes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidCloudProject(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(projectId) &&
+                         isValidCloudProject(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().version > existing().version &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'formatPreset', 'durationMs', 'audioHash', 'seed',
+                           'activeSceneId', 'sceneSnapshot', 'resolutionWidth', 'resolutionHeight', 'fps',
+                           'trimStartMs', 'trimEndMs', 'canvasStartMs', 'canvasDurationMs',
+                           'canvasLoopMode', 'canvasIncludeAudio', 'limiterEnabled', 'latencyOffsetMs',
+                           'rightsDeclared', 'version', 'mappings', 'keyframes', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(projectId);
+      }
+
+      match /usage/{periodKey} {
+        allow get: if isOwner(userId) && isValidId(periodKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(periodKey) &&
+                         incoming().keys().hasAll(['userId', 'periodKey', 'exportsUsed', 'canvasExportsUsed', 'storageBytesUsed', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'periodKey', 'exportsUsed', 'canvasExportsUsed', 'storageBytesUsed', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidUsageQuota(incoming(), userId, periodKey);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(periodKey) &&
+                         isValidUsageQuota(incoming(), userId, periodKey) &&
+                         incoming().userId == existing().userId &&
+                         incoming().periodKey == existing().periodKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['exportsUsed', 'canvasExportsUsed', 'storageBytesUsed', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(periodKey);
+      }
+
+      match /safetyEvents/{eventId} {
+        allow get: if isOwner(userId) && isValidId(eventId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(eventId) &&
+                         incoming().keys().hasAll(['userId', 'projectId', 'eventType', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'projectId', 'eventType', 'createdAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidSafetyEvent(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(eventId);
+      }
+
+      match /exportMetadata/{exportId} {
+        allow get: if isOwner(userId) && isValidId(exportId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(exportId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'projectId', 'preset', 'width', 'height', 'fps',
+                           'status', 'durationSeconds', 'sizeBytes', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'projectId', 'preset', 'width', 'height', 'fps',
+                           'status', 'durationSeconds', 'sizeBytes', 'errorCode', 'createdAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidExportMetadata(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(exportId);
+      }
+
+      match /otpChallenges/{challengeId} {
+        allow get: if isOwner(userId) && isValidId(challengeId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(challengeId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'email', 'otpSha256', 'expiresAtEpochMs',
+                           'attemptCount', 'status', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'email', 'otpSha256', 'expiresAtEpochMs',
+                           'attemptCount', 'status', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidOtpChallenge(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(challengeId) &&
+                         isValidOtpChallenge(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().email == existing().email &&
+                         incoming().otpSha256 == existing().otpSha256 &&
+                         incoming().expiresAtEpochMs == existing().expiresAtEpochMs &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['attemptCount', 'status', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(challengeId);
+      }
+    }
+  }
+}

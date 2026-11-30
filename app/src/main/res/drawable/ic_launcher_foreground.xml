@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer 3D faceted diamond frame -->
+    <path
+        android:pathData="M54,23L81,54L54,85L27,54Z"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="81"
+                android:endY="85"
+                android:startX="27"
+                android:startY="23"
+                android:type="linear">
+                <item
+                    android:color="#A696FF"
+                    android:offset="0.0" />
+                <item
+                    android:color="#3DD68C"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner reactive equalizer bars inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M39,50h4.5v8h-4.5z M46.5,41h4.5v26h-4.5z M54,35h4.5v38h-4.5z M61.5,44h4.5v20h-4.5z M69,51h4.5v6h-4.5z" />
+</vector>
